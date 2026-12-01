@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Banknote, CalendarClock, ListChecks, ShieldCheck } from 'lucide-react'
+import { Banknote, CalendarClock, ShieldCheck } from 'lucide-react'
 import { PageShell } from '@/components/PageShell'
 import { Hero } from '@/components/blocks/Hero'
 import { Section } from '@/components/blocks/Section'
-import { CardGrid } from '@/components/blocks/Cards'
 import { ButtonLink } from '@/components/blocks/ButtonLink'
 import { Disclaimer } from '@/components/blocks/Disclaimer'
 import { StudentWaitlistForm } from '@/components/StudentWaitlistForm'
@@ -22,9 +21,9 @@ import { PRICES, money, type Money } from '@/content/prices'
 import { GUIDES, formatDate } from '@/content/guides'
 import { READY } from '@/content/site'
 
-/** Answer block (40-60 words): who it is for, what it does, the local price. */
-const answer = (c: CountryConfig) =>
-  `BloomAbroad checks your application readiness and immigration readiness for studying in Ireland, with every result reviewed by an experienced consultant. The Readiness Assessment costs ${approx}${money(PRICES.assessment, c.currency)}, or ${approx}${money(PRICES.foundingAssessment, c.currency)} for the first 100 waitlist members. You find out where you stand before you apply.`
+/** Brief, Fix 14 (/nigeria page text, page 33): the opening line, word for word. */
+const answer = () =>
+  'BloomAbroad checks your application readiness and immigration readiness for studying in Ireland, with every result reviewed by an experienced consultant.'
 
 const linkCls = 'text-sm font-semibold text-primary underline-offset-4 hover:underline'
 
@@ -53,7 +52,7 @@ function CountryPage({ c }: { c: CountryConfig }) {
       <Hero
         eyebrow={`For students in ${c.name}`}
         title={countryH1(c)}
-        answer={answer(c)}
+        answer={answer()}
         actions={
           <>
             <ButtonLink to="#waitlist" arrow>
@@ -66,17 +65,7 @@ function CountryPage({ c }: { c: CountryConfig }) {
             )}
           </>
         }
-        note={
-          <>
-            Undergraduate and postgraduate · Launching early 2027
-            {READY.checklist && (
-              <>
-                <br />
-                The checklist is free. The full assessment is paid.
-              </>
-            )}
-          </>
-        }
+        note="Undergraduate and postgraduate."
       />
 
 
@@ -95,23 +84,13 @@ function CountryPage({ c }: { c: CountryConfig }) {
       </nav>
 
       <Section
-        eyebrow={`Why ${c.demonym} students check first`}
-        title="Know before you commit"
+        title={`Why ${c.demonym} students check first`}
         lead="Application fees, test fees, documents and months of waiting add up quickly. A readiness check shows what's strong, what's missing, and what to fix, before you commit."
-      >
-        <CardGrid
-          items={[
-            { icon: ListChecks, title: "What's strong", body: 'See where your profile already stands up.' },
-            { icon: ListChecks, title: "What's missing", body: 'Find the gaps while there is still time to close them.' },
-            { icon: ListChecks, title: 'What to fix', body: 'Get clear next steps for your own situation.' },
-          ]}
-        />
-      </Section>
+      />
 
       <Section
         tone="tint"
-        eyebrow={`Priced in ${c.currencyName}`}
-        title={`Prices in ${c.currencyName}, the same whatever your outcome`}
+        title={`Priced in ${c.currencyName}`}
       >
         <div className="grid gap-5 sm:grid-cols-2">
           {[
@@ -190,7 +169,7 @@ function CountryPage({ c }: { c: CountryConfig }) {
       </Section>
 
       {c.founderLine && (
-        <Section tone="tint" eyebrow="Founded by someone who's made the journey" width="narrow">
+        <Section tone="tint" title="Founded by someone who's made the journey" width="narrow">
           <Reveal>
             <p className="text-lg leading-relaxed text-heading">
               {c.founderLine}{' '}
@@ -205,7 +184,7 @@ function CountryPage({ c }: { c: CountryConfig }) {
       )}
 
       {guides.length > 0 && (
-        <Section eyebrow="Helpful guides" title={`Guides for students applying from ${c.name}`}>
+        <Section title="Helpful guides">
           <ul className="grid gap-5 md:grid-cols-3">
             {guides.map((g, i) => (
               <li key={g.slug}>

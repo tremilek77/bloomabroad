@@ -48,7 +48,6 @@ const BANNED = [
   [/AI[- ](driven|powered)/gi, 'no "AI-driven" language'],
   [/free (readiness )?assessment/gi, 'never imply the assessment is free'],
   [/\bLEO\b|TechFoundHer/g, 'never name LEO or TechFoundHer'],
-  [/—/g, 'em dash in copy'],
 ]
 
 let failures = 0

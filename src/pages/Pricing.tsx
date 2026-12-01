@@ -24,49 +24,35 @@ import {
   type Money,
 } from '@/content/prices'
 import { READY } from '@/content/site'
-import { Banknote, Lock, RotateCcw, UsersRound } from 'lucide-react'
+import { INCLUDED, PLUS_EXTRA } from '@/content/included'
+import { Banknote, Coins, Lock, RotateCcw, UsersRound } from 'lucide-react'
 
 const PATH = '/pricing'
 const TITLE = 'Pricing: Readiness Assessment from €30 | BloomAbroad'
 const DESCRIPTION =
   'One clear price, the same whatever your outcome. Readiness Assessment €30, Plus €65, with local prices in naira, shillings and cedis. First 100 pay less.'
-const ANSWER =
-  `The Readiness Assessment costs €30 and Readiness Assessment Plus costs €65, with ${LOCAL_PRICES_CONFIRMED ? '' : 'approximate '}local prices in naira, shillings and cedis. The price is the same whatever your outcome, and you see the exact amount before you pay. The first 100 waitlist members pay a founding price.`
+// Brief, Fix 8: the page's opening line, word for word.
+const ANSWER = 'One clear price. No hidden fees, and the same price whatever your outcome.'
 
-const INCLUDED = [
-  'Your full readiness outcome: Ready to Apply, Needs Support, or Not Yet in a Position to Apply',
-  'Covers both application readiness and immigration readiness',
-  'Reviewed by an experienced consultant',
-  'Clear reasons and personalised next steps',
-  'A summary you can share with parents or sponsors',
-  'Your outcome within 5 working days',
-]
-
-const PLUS_EXTRA = [
-  'A 30-minute call with a consultant to talk through your outcome and plan your next steps',
-]
-
+// Brief, Fix 8: "Good to know", word for word.
 const GOOD_TO_KNOW = [
-  {
-    icon: UsersRound,
-    title: 'Paying for someone else?',
-    body: "Parents and sponsors can pay on a student's behalf.",
-  },
+  { icon: UsersRound, title: 'Paying for someone else?', body: "Parents and sponsors can pay on a student's behalf." },
   {
     icon: Lock,
     title: 'Secure payment',
-    body: 'Only through our secure checkout on bloomabroad.ie, never by bank transfer to a personal account.',
+    body: 'We only take payment through our secure checkout on bloomabroad.ie, never by bank transfer to a personal account.',
   },
   {
-    icon: Banknote,
-    title: 'Same price, every outcome',
-    body: 'What you pay never depends on your result.',
+    icon: Coins,
+    title: 'Prices in your currency',
+    body: "Local prices are set in advance and reviewed regularly. You'll always see the exact amount before you pay.",
   },
   {
     icon: RotateCcw,
-    title: '14 days to cancel',
-    body: "If we haven't started your assessment, you get a full refund.",
+    title: 'Your right to cancel',
+    body: "You have 14 days to cancel. If we haven't started your assessment, you'll get a full refund.",
   },
+  { icon: Banknote, title: 'Same price, every outcome', body: 'What you pay never depends on your result.' },
 ]
 
 /** Service entries with a pre-order price in euro. Matches what's on the page. */
@@ -199,7 +185,7 @@ export function PricingPage() {
         </Reveal>
       </Section>
 
-      <Section tone="tint" eyebrow="All prices" title="Every price in one table" width="narrow">
+      <Section tone="tint" width="narrow">
         <Table
           head={
             LOCAL_PRICES_CONFIRMED
@@ -221,41 +207,35 @@ export function PricingPage() {
             money(m, 'ghs'),
           ])}
         />
-        <p className="mt-4 text-sm text-muted-foreground">
-          Local prices are set in advance, rounded, and reviewed regularly.
-          {!LOCAL_PRICES_CONFIRMED && ' They are approximate for now, and checkout is in euro.'}{' '}
-          You'll always see the exact amount before you pay.
-        </p>
+        {!LOCAL_PRICES_CONFIRMED && (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Local prices are approximate. Checkout is in euro, and you'll always see the exact
+            amount before you pay.
+          </p>
+        )}
       </Section>
 
-      <Section
-        id="compare"
-        eyebrow="Compare"
-        title="Which one is right for you?"
-        lead="Start with the free checklist if you are unsure. Choose the Assessment for a full readiness outcome, and Plus if you also want to talk it through."
-        width="narrow"
-      >
+      <Section id="compare" eyebrow="Compare" width="narrow">
         <Table
-          head={['', 'Free checklist', 'Readiness Assessment', 'Assessment Plus']}
+          head={['', 'Free Ireland Readiness Checklist', 'Readiness Assessment', 'Readiness Assessment Plus']}
           rows={[
-            ['Price', 'Free', `€${PRICES.assessment.eur}`, `€${PRICES.plus.eur}`],
-            ['What you get', 'A personal list of what to prepare', 'Your readiness outcome, with reasons and next steps', 'Everything in the Assessment'],
-            ['Checks application and immigration readiness', 'No, a general starting point', 'Yes', 'Yes'],
-            ['Reviewed by an experienced consultant', 'No', 'Yes', 'Yes'],
-            ['Summary for parents or sponsors', 'No', 'Yes', 'Yes'],
-            ['30-minute call with a consultant', 'No', 'No', 'Yes'],
-            ['Time', 'About 2 minutes', 'Outcome within 5 working days', 'Outcome within 5 working days'],
+            ['Price', 'Free', money(PRICES.assessment, 'eur'), money(PRICES.plus, 'eur')],
+            [
+              'What you get',
+              'A personalised checklist, on screen and by email',
+              'Your full readiness outcome: Ready to Apply, Needs Support, or Not Yet in a Position to Apply',
+              'Everything in the Readiness Assessment, plus a 30-minute call with a consultant to talk through your outcome and plan your next steps',
+            ],
+            ['Score or outcome', 'It gives no score or outcome', 'Clear reasons and personalised next steps', 'Clear reasons and personalised next steps'],
+            ['Covers application readiness and immigration readiness', 'A starting point, not an assessment', 'Yes', 'Yes'],
+            ['Reviewed by an experienced consultant', '–', 'Yes', 'Yes'],
+            ['Summary for parents or sponsors', '–', 'A summary you can share with parents or sponsors', 'A summary you can share with parents or sponsors'],
+            ['Timing', '2 minutes', 'Your outcome within 5 working days', 'Your outcome within 5 working days'],
           ]}
         />
-        <p className="mt-4 text-sm text-muted-foreground">
-          Prices above are in euro. Use the currency switcher at the top for local prices.{' '}
-          <Link to="/how-we-assess" className="font-semibold text-primary underline-offset-4 hover:underline">
-            See how we assess →
-          </Link>
-        </p>
       </Section>
 
-      <Section eyebrow="Good to know" title="No surprises">
+      <Section title="Good to know">
         <CardGrid items={GOOD_TO_KNOW} cols={2} />
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link to="/terms" className="font-semibold text-primary underline-offset-4 hover:underline">

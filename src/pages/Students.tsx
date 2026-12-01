@@ -1,24 +1,14 @@
 import { Link } from 'react-router-dom'
-import {
-  Compass,
-  FileText,
-  ListChecks,
-  LockKeyhole,
-  Search,
-  ShieldCheck,
-  UserCheck,
-  Wallet,
-} from 'lucide-react'
+import { FileText, ListChecks, LockKeyhole, Search, ShieldCheck, Target, UserCheck, Wallet } from 'lucide-react'
 import { PageShell } from '@/components/PageShell'
 import { Hero } from '@/components/blocks/Hero'
 import { Section } from '@/components/blocks/Section'
 import { CardGrid } from '@/components/blocks/Cards'
 import { Steps } from '@/components/blocks/Steps'
-import { Disclaimer } from '@/components/blocks/Disclaimer'
 import { FaqAccordion } from '@/components/blocks/FaqAccordion'
 import { ButtonLink } from '@/components/blocks/ButtonLink'
-import { ReportCoversCard } from '@/components/previews/ReportCoversCard'
 import { IconList } from '@/components/blocks/IconList'
+import { ReportCoversCard } from '@/components/previews/ReportCoversCard'
 import { StudentWaitlistForm } from '@/components/StudentWaitlistForm'
 import { Reveal } from '@/components/saasta/Reveal'
 import { usePageMeta } from '@/lib/seo'
@@ -26,96 +16,69 @@ import { faqNode, useSchema, webPageNode } from '@/lib/schema'
 import { ANSWER_STUDENTS, PARENT_FAQS, STUDENT_FAQS } from '@/content/faqs'
 import { FOUNDER, READY } from '@/content/site'
 import { OUTCOMES } from '@/content/outcomes'
+import { STUDENT_STEPS } from '@/content/steps'
+import { INCLUDED } from '@/content/included'
+
+/*
+ * /students (brief, Fix 6b, pages 15 and 16). Every section is the brief's text word for
+ * word, in the brief's order. Step 1 is the client's December wording. Two sections are
+ * kept at the developer's request, built only from the client's text: "What's included"
+ * (brief Fix 8 and Fix 10) and "What BloomAbroad is not" (brief Fix 3b, Terms section 3).
+ */
 
 const PATH = '/students'
 const TITLE = 'Check Your Readiness to Study in Ireland | BloomAbroad'
 const DESCRIPTION =
-  'Find out where you stand before you apply to study in Ireland. Application and immigration readiness, reviewed by an experienced consultant. Join the waitlist.'
+  'Planning to study in Ireland? BloomAbroad checks your application and immigration readiness before you spend time and money on applications. Join the waitlist.'
 
+// Brief, Fix 6b: "Why check first? (three cards)".
 const WHY = [
-  { icon: Search, title: 'Spot gaps early', body: "See what's missing while there's still time to fix it." },
+  { icon: Search, title: 'Spot the gaps early', body: "Find out what's missing or weak while there's still time to fix it." },
   {
     icon: Wallet,
-    title: 'Spend with care',
-    body: 'Application fees, test fees and months of waiting add up. Know your position first.',
+    title: 'Spend wisely',
+    body: 'Application fees, visa fees and months of waiting add up. Know your position before you commit.',
   },
   {
-    icon: Compass,
-    title: 'Get next steps',
-    body: 'Clear actions for your profile, not advice that worked for someone else.',
+    icon: Target,
+    title: 'Focus on what matters',
+    body: 'Get clear next steps for your profile, not generic advice that worked for someone else.',
   },
 ]
 
-const STEPS = [
-  { title: 'Tell us about you', body: 'Answer a short questionnaire and upload your documents securely.' },
-  { title: 'We assess readiness', body: 'Your profile is checked against expert-designed scenarios.' },
-  { title: 'A consultant reviews it', body: 'An experienced consultant checks every result.' },
-  {
-    title: 'Get your outcome',
-    body: 'Within 5 working days: where you stand, why, and what to do next.',
-  },
-]
-
-const REPORT = [
-  {
-    icon: Compass,
-    title: 'Where you stand',
-    body: 'One of three clear outcomes, so you know whether to apply now, strengthen first, or plan ahead.',
-  },
-  {
-    icon: Search,
-    title: "What's strong, and what's missing",
-    body: 'Your application readiness and immigration readiness, with the reasons behind each finding.',
-  },
-  {
-    icon: ListChecks,
-    title: 'What to do next',
-    body: 'Next steps for your situation, in order, so you know what to tackle first.',
-  },
-  {
-    icon: UserCheck,
-    title: 'A summary for parents and sponsors',
-    body: 'Written so the people supporting you can follow the outcome and the plan.',
-  },
-]
-
-const LOOKS_AT = ['your qualifications', 'your course choice', 'your English', 'your documents', 'how it all fits together']
-
-const GOOD_FIT = [
-  'You plan to study in Ireland at undergraduate or postgraduate level',
-  'You want to know where you stand before you pay for applications and tests',
-  'You are a parent or sponsor who wants a clear view before committing',
-]
-
-const NOT_WHAT_WE_DO = [
-  'Apply to universities for you, or send you to any institution',
-  'Prepare, source or advise on financial documents',
-  'Give visa advice or make visa decisions. Always check the official guidance',
-  'Promise admission or any other outcome',
-]
-
+// Brief, Fix 6b: "For parents and sponsors".
 const PARENTS = [
   {
     icon: ShieldCheck,
-    title: 'Independent',
+    title: 'An independent view',
     body: "We're not an agent, we take no commission, and we don't send students to any university.",
   },
   {
     icon: ListChecks,
-    title: 'Clear reasons',
-    body: "Every outcome shows what's strong, what's missing and what comes next.",
+    title: 'Clear reasons, not guesswork',
+    body: "Every outcome explains what's strong, what's missing and what comes next, so you can talk it through together.",
   },
   {
     icon: LockKeyhole,
-    title: 'Safe payment',
-    body: 'Only through our secure checkout. We never ask for money to "show funds".',
+    title: 'Safe and transparent',
+    body: 'We\'re an Irish company. We only take payment through our secure checkout, and we will never ask you for money to "show funds".',
   },
   {
     icon: UserCheck,
     title: 'Under 18?',
-    body: 'A parent or guardian confirms before we contact your child or start an assessment.',
+    body: 'We ask a parent or guardian to confirm before we contact your child or carry out an assessment.',
   },
 ]
+
+// Brief, Fix 3b: Terms of Service, section 3 "What BloomAbroad is not".
+const NOT = [
+  "Not a guarantee. Universities make admission decisions and Ireland's immigration authorities make visa and immigration decisions. No outcome from BloomAbroad guarantees, predicts or influences either.",
+  'Not legal or immigration advice. For legal advice, please speak to a qualified solicitor.',
+  "Not an agent. We don't apply to universities for you, we don't refer you to any institution, and we take no commission from anyone.",
+  'Not a financial service. We don\'t prepare, source or advise on financial documents. We will never ask you for money to "show funds" or take payment for visa fees.',
+]
+
+const faq = (q: string) => STUDENT_FAQS.find((f) => f.q === q)!
 
 export function StudentsPage() {
   usePageMeta({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -139,40 +102,43 @@ export function StudentsPage() {
             <ButtonLink to="#waitlist" arrow>
               Join the waitlist
             </ButtonLink>
-            {READY.checklist ? (
+            {READY.checklist && (
               <ButtonLink to="/checklist" variant="secondary" arrow>
-                Get the free checklist
-              </ButtonLink>
-            ) : (
-              <ButtonLink to="#how" variant="secondary">
-                How it works
+                Get your free checklist
               </ButtonLink>
             )}
           </>
         }
         note={
           <>
-            Undergraduate and postgraduate · Launching early 2027
-            {READY.checklist && (
-              <>
-                <br />
-                The checklist is free and general. The full assessment is paid.
-              </>
-            )}
+            Undergraduate and postgraduate · Every result reviewed by an experienced consultant
+            <br />
+            Launching early 2027
           </>
         }
         aside={<ReportCoversCard />}
       />
 
-      <Section tone="card" eyebrow="Why check first?" title="Know before you commit">
+      <Section tone="card" title="Why check first?">
         <CardGrid items={WHY} />
       </Section>
 
-      <Section id="how" eyebrow="How it works" title="Four steps to a clear answer">
-        <Steps steps={STEPS} />
+      <Section id="how" title="How it works">
+        <Steps steps={STUDENT_STEPS} />
       </Section>
 
-      <Section tone="tint" eyebrow="Your outcome, explained" title="Three possible outcomes">
+      {READY.checklist && (
+        <Section
+          title="Not sure where to start?"
+          lead="Take our free 2-minute Ireland Readiness Checklist and get a personalised list of what to prepare, from English tests to documents. The checklist is a starting point, not an assessment. For a full readiness outcome reviewed by a consultant, join the waitlist for launch."
+        >
+          <ButtonLink to="/checklist" arrow>
+            Get my free checklist
+          </ButtonLink>
+        </Section>
+      )}
+
+      <Section tone="tint" title="Your outcome, explained">
         <ul className="grid gap-4 md:grid-cols-3">
           {OUTCOMES.map((o, i) => (
             <li key={o.name}>
@@ -187,67 +153,43 @@ export function StudentsPage() {
         </ul>
       </Section>
 
-      <Section
-        id="report"
-        eyebrow="Your report"
-        title="What does your readiness report cover?"
-        lead="A written account of where you stand and what to do about it, with the reasons shown."
-      >
-        <CardGrid items={REPORT} cols={2} />
-        <Reveal>
-          <div className="mt-6 flex gap-4 rounded-2xl border border-border bg-card p-6">
-            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-signal">
-              <FileText className="h-5 w-5" aria-hidden />
-            </span>
-            <div>
-              <h3 className="text-base font-bold text-heading">What the assessment looks at</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-                It looks at {LOOKS_AT.join(', ')}. Not just your grades. An experienced consultant
-                reviews every result, and the reasoning is recorded.
-              </p>
-              <p className="mt-3 text-sm">
-                <Link to="/how-we-assess" className="font-semibold text-primary underline-offset-4 hover:underline">
-                  See how we assess →
-                </Link>
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </Section>
-
-      <Section id="fit" tone="tint" eyebrow="Is this for you?" title="Who it helps, and what it does not do">
-        <div className="grid gap-5 md:grid-cols-2">
-          <IconList title="A good fit if" items={GOOD_FIT} tone="yes" />
-          <IconList title="What we do not do" items={NOT_WHAT_WE_DO} tone="no" delay={0.07} />
+      <Section id="report" title="What's included in the Readiness Assessment">
+        <IconList title="Readiness Assessment" items={INCLUDED} tone="yes" />
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {['What does the assessment look at?', 'What will I need to upload?'].map((q, i) => (
+            <Reveal key={q} delay={i * 0.07} className="h-full">
+              <div className="flex h-full gap-4 rounded-2xl border border-border bg-card p-6">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-signal">
+                  <FileText className="h-5 w-5" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-heading">{q}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{faq(q).a}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
-        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          To start you will usually need your passport and your academic certificates and
-          transcripts. English test results help if you have them. We tell you exactly what's
-          needed when you begin.
-        </p>
       </Section>
 
-      {READY.checklist && (
-        <Section
-          eyebrow="Not sure where to start?"
-          title="Take the free 2-minute Ireland Readiness Checklist"
-          lead="Get a personal list of what to prepare. It is a starting point, not an assessment."
-        >
-          <ButtonLink to="/checklist" arrow>
-            Get my free checklist
-          </ButtonLink>
-        </Section>
-      )}
-
-      <Section id="parents" eyebrow="For parents and sponsors" title="You're investing in their future. See the full picture first.">
+      <Section
+        id="parents"
+        tone="tint"
+        eyebrow="For parents and sponsors"
+        title="You're investing in their future. We help you see the full picture first."
+      >
         <CardGrid items={PARENTS} cols={2} />
       </Section>
 
-      <Section tone="tint" width="narrow">
+      <Section id="not" title="What BloomAbroad is not">
+        <IconList title="What BloomAbroad is not" items={NOT} tone="no" />
+      </Section>
+
+      <Section tone="tint" title="Who's behind BloomAbroad?" width="narrow">
         <Reveal>
           <p className="text-lg leading-relaxed text-heading">
-            BloomAbroad was founded by {FOUNDER.name}, who has spent more than ten years
-            supporting students applying to study in Ireland.{' '}
+            Founded by {FOUNDER.name}, who has spent more than ten years supporting students
+            applying to study in Ireland.{' '}
             {READY.about && (
               <Link
                 to="/about"
@@ -260,30 +202,25 @@ export function StudentsPage() {
         </Reveal>
       </Section>
 
-      <Disclaimer variant="short" />
-      <p className="pb-2 text-center">
-        <Link
-          to="/nigeria"
-          className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
-        >
-          Applying from Nigeria? See our Nigeria page →
-        </Link>
-      </p>
-      {READY.verify && (
-        <p className="-mt-3 pb-6 text-center">
-          <Link
-            to="/verify"
-            className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
-          >
-            How to verify it's really us →
+      <Section title="Good to know" width="narrow">
+        <p className="text-[17px] leading-relaxed text-foreground/85">
+          BloomAbroad shows you where you stand. It doesn't make admission, visa or immigration
+          decisions, and no one can guarantee those.{' '}
+          {READY.verify && (
+            <Link to="/verify" className="whitespace-nowrap font-semibold text-primary underline-offset-4 hover:underline">
+              How to verify it's really us →
+            </Link>
+          )}
+        </p>
+        <p className="mt-4 text-sm">
+          <Link to="/nigeria" className="font-semibold text-primary underline-offset-4 hover:underline">
+            Studying in Ireland from Nigeria? →
           </Link>
         </p>
-      )}
+      </Section>
 
-      <Section id="faq" eyebrow="FAQs" title="Questions, answered" width="narrow">
-        <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
-          Students
-        </p>
+      <Section id="faq" tone="tint" eyebrow="FAQs" title="Questions, answered" width="narrow">
+        <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground">Students</p>
         <div className="mt-4">
           <FaqAccordion items={STUDENT_FAQS} visible={5} />
         </div>

@@ -12,76 +12,80 @@ import { AudienceSplit } from '@/components/AudienceSplit'
 import { Reveal } from '@/components/saasta/Reveal'
 import { usePageMeta } from '@/lib/seo'
 import { faqNode, useSchema, webPageNode } from '@/lib/schema'
-import { ANSWER_STUDENTS, PARENT_FAQS, STUDENT_FAQS, type Faq } from '@/content/faqs'
+import {
+  ENROLMENT_READINESS_DEFINITION,
+  ENROLMENT_READINESS_GOALS,
+  PARENT_FAQS,
+  STUDENT_FAQS,
+  type Faq,
+} from '@/content/faqs'
+import { STUDENT_STEPS, UNIVERSITY_STEPS } from '@/content/steps'
 import { FOUNDER, READY } from '@/content/site'
+
+/*
+ * Homepage (brief, Fix 6a, page 14). The hero, trust strip, "What is enrolment
+ * readiness?", founder line and waitlist are the brief's text word for word. The
+ * definition and its three goals come from the client's FAQ documents.
+ *
+ * The other sections are kept at the developer's request and use only sentences
+ * from the client's documents. Source for each is noted beside it.
+ */
 
 const TITLE = 'Enrolment Readiness for Studying in Ireland | BloomAbroad'
 const DESCRIPTION =
-  'BloomAbroad checks application and immigration readiness for studying in Ireland, so students know where they stand before they apply. An Irish company in Cork.'
+  'BloomAbroad checks enrolment readiness for studying in Ireland, so students know where they stand before they apply. An Irish company based in Cork, Ireland.'
 
+// Brief, Fix 6a: trust strip.
 const TRUST = [
-  { value: '10+ years of application and outcome data' },
+  { value: '10+ years of real application and outcome data' },
   { value: 'Expert-reviewed results' },
   { value: 'Independent: not an agent, no commission' },
-  { value: 'An Irish company in Cork' },
+  { value: 'An Irish company based in Cork' },
 ]
 
+// Brief, Fix 6b and 6c hero lines, and Fix 6b "For parents and sponsors".
 const WHO = [
   {
     icon: GraduationCap,
     title: 'Students',
-    body: 'Find out where you stand before you spend on applications, tests and documents.',
+    body: 'Know where you stand before you apply.',
     to: '/students',
-    cta: 'For students',
+    cta: "I'm a student or parent",
   },
   {
     icon: UsersRound,
     title: 'Parents and sponsors',
-    body: 'Get a clear outcome and a summary written for you, before you commit.',
+    body: "You're investing in their future. We help you see the full picture first.",
     to: '/students#parents',
     cta: 'For parents and sponsors',
   },
   {
     icon: Building2,
     title: 'Universities and colleges',
-    body: 'A consistent, documented readiness signal for applications you have already received.',
+    body: 'Enrolment readiness screening for international applications.',
     to: '/universities',
-    cta: 'For universities',
+    cta: 'I represent a university',
   },
 ]
 
-const STUDENT_STEPS = [
-  'Answer a short questionnaire and upload your documents',
-  'Your profile is checked against expert-designed scenarios',
-  'An experienced consultant reviews it',
-  'You get your outcome within 5 working days',
-]
-
-const UNIVERSITY_STEPS = [
-  'Your team uploads applications you have already received',
-  'You send each applicant a secure assessment link',
-  'You review the readiness report and reasoning',
-  'You decide, and inform the applicant',
-]
-
+// Brief, Fix 3b Terms "The short version" and section 3 "What BloomAbroad is not".
 const WE_ARE = [
-  'Independent, with no commission from anyone',
-  'An Irish company based in Cork',
-  'Built on an expert-designed methodology and more than ten years of documented journeys',
-  'Reviewed by an experienced consultant for every result',
+  'BloomAbroad gives you an independent view of how ready you are to apply to study in Ireland, reviewed by an experienced consultant.',
+  'It covers application readiness and immigration readiness.',
+  "You'll see the full price before you pay. The price is the same whatever your outcome.",
 ]
 
 const WE_ARE_NOT = [
-  'We do not apply for you or send you to any institution',
-  'We give no visa advice and make no visa decisions',
-  'We cannot promise admission or any other outcome',
-  'Our view sits alongside official guidance from universities and the immigration service',
+  "Not a guarantee. Universities make admission decisions and Ireland's immigration authorities make visa and immigration decisions.",
+  'Not legal or immigration advice.',
+  "Not an agent. We don't apply to universities for you, we don't refer you to any institution, and we take no commission from anyone.",
+  'Not a financial service. We don\'t prepare, source or advise on financial documents.',
 ]
 
-/** Four questions for the front door, picked from the existing FAQ sets by wording. */
+/** Four of the brief's FAQs (Fix 10), picked by question. */
 const pick = (list: Faq[], q: string) => list.find((f) => f.q === q)
 const FAQS: Faq[] = [
-  { q: 'What is BloomAbroad?', a: ANSWER_STUDENTS },
+  pick(STUDENT_FAQS, 'What is BloomAbroad?'),
   pick(STUDENT_FAQS, 'Are you an agent? Will you apply for me?'),
   pick(STUDENT_FAQS, "Does a good outcome mean I'll get in?"),
   pick(PARENT_FAQS, 'How do I know BloomAbroad is genuine?'),
@@ -104,11 +108,10 @@ export function LandingPage() {
         centered
         title={
           <>
-            Know <span className="text-glimmer">where you stand</span> before you apply to
-            study in Ireland
+            The right student, in <span className="text-glimmer">the right place</span>
           </>
         }
-        answer="BloomAbroad checks enrolment readiness for studying in Ireland. We look at your application readiness and your immigration readiness, and an experienced consultant reviews every result. Students know where they stand before they apply, and universities know which applications are ready to progress."
+        answer="BloomAbroad checks enrolment readiness for studying in Ireland, so students know where they stand before they apply, and universities know which applications are ready to progress."
         actions={
           <>
             <ButtonLink to="/students" arrow>
@@ -126,38 +129,38 @@ export function LandingPage() {
 
       <Section
         id="what-is-enrolment-readiness"
-        eyebrow="The idea"
+        eyebrow="Enrolment readiness"
         title="What is enrolment readiness?"
-        lead="Meeting entry requirements is only the start. Enrolment readiness is how prepared an applicant is to get an offer, meet immigration requirements and begin the course. We check the whole picture so gaps show up before they cost time and money."
+        lead="Meeting the entry requirements is only the start. Enrolment readiness looks at the whole picture, including your application and your immigration readiness, so gaps are spotted before they cost time and money."
       >
-        <div className="grid gap-5 md:grid-cols-2">
-          {[
-            ['Application readiness', 'Are you positioned to get an offer?'],
-            ['Immigration readiness', 'Are you positioned to meet immigration requirements?'],
-          ].map(([title, body], i) => (
-            <Reveal key={title} delay={i * 0.08} className="h-full">
-              <div className="card-interactive h-full rounded-2xl border border-border bg-card p-6">
-                <h3 className="text-lg font-bold text-heading">{title}</h3>
-                <p className="mt-2 text-[15px] text-muted-foreground">{body}</p>
-              </div>
-            </Reveal>
+        <p className="max-w-3xl text-[17px] leading-relaxed text-foreground/85">
+          {ENROLMENT_READINESS_DEFINITION}
+        </p>
+        <ol className="mt-6 grid gap-5 md:grid-cols-3">
+          {ENROLMENT_READINESS_GOALS.map((g, i) => (
+            <li key={g}>
+              <Reveal delay={i * 0.07} className="h-full">
+                <div className="card-interactive flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-6">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-signal">
+                    {i + 1}
+                  </span>
+                  <h3 className="text-lg font-bold text-heading">{g}</h3>
+                </div>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-          <Link to="/enrolment-readiness" className="text-primary underline-offset-4 hover:underline">
-            What enrolment readiness means →
+          <Link to="/students#how" className="text-primary underline-offset-4 hover:underline">
+            How it works →
           </Link>
-          <Link to="/how-we-assess" className="text-primary underline-offset-4 hover:underline">
-            How we assess it →
+          <Link to="/enrolment-readiness" className="text-primary underline-offset-4 hover:underline">
+            More on enrolment readiness →
           </Link>
         </p>
       </Section>
 
-      <Section
-        tone="tint"
-        eyebrow="Who it is for"
-        title="Built for the people deciding to apply, and the people receiving applications"
-      >
+      <Section tone="tint" eyebrow="Who it's for">
         <ul className="grid gap-5 md:grid-cols-3">
           {WHO.map((w, i) => (
             <li key={w.title}>
@@ -179,27 +182,22 @@ export function LandingPage() {
         </ul>
       </Section>
 
-      <Section eyebrow="How it works" title="One method, two ways in">
+      <Section eyebrow="How it works" title="Four steps. One clear answer.">
         <div className="grid gap-5 md:grid-cols-2">
           {[
             { who: 'For students', steps: STUDENT_STEPS, to: '/students#how', future: false },
-            { who: 'For universities', steps: UNIVERSITY_STEPS, to: '/universities#how', future: true },
+            { who: 'How it will work for universities', steps: UNIVERSITY_STEPS, to: '/universities#how', future: true },
           ].map((col, i) => (
             <Reveal key={col.who} delay={i * 0.07} className="h-full">
               <div className="h-full rounded-2xl border border-border bg-card p-6">
                 <h3 className="text-lg font-bold text-heading">{col.who}</h3>
-                {col.future && (
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    The institution workspace is being developed. This is how it will work.
-                  </p>
-                )}
                 <ol className="mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/85">
                   {col.steps.map((s, n) => (
-                    <li key={s} className="flex gap-3">
+                    <li key={s.title} className="flex gap-3">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-signal">
                         {n + 1}
                       </span>
-                      {s}
+                      {s.title}
                     </li>
                   ))}
                 </ol>
@@ -214,20 +212,11 @@ export function LandingPage() {
         </div>
       </Section>
 
-      <Section
-        tone="tint"
-        eyebrow="Where we stand"
-        title="What BloomAbroad does, and where it stops"
-      >
+      <Section tone="tint" eyebrow="What BloomAbroad is" title="What BloomAbroad is, and what it is not">
         <div className="grid gap-5 md:grid-cols-2">
-          <IconList title="We are" items={WE_ARE} tone="yes" />
-          <IconList title="We are not" items={WE_ARE_NOT} tone="no" delay={0.07} />
+          <IconList title="What BloomAbroad provides" items={WE_ARE} tone="yes" />
+          <IconList title="What BloomAbroad is not" items={WE_ARE_NOT} tone="no" delay={0.07} />
         </div>
-        <p className="mt-6 text-sm">
-          <Link to="/how-we-assess" className="font-semibold text-primary underline-offset-4 hover:underline">
-            Read how every assessment works →
-          </Link>
-        </p>
       </Section>
 
       <Section eyebrow="Meet the founder">
@@ -241,10 +230,8 @@ export function LandingPage() {
               RK
             </span>
             <p className="text-lg leading-relaxed text-heading">
-              {FOUNDER.name} has spent more than ten years supporting students applying to
-              study in Ireland. She kept seeing capable students find out they weren't ready
-              only after the fees were paid and the months had passed. BloomAbroad is her
-              answer.{' '}
+              BloomAbroad was founded by {FOUNDER.name}, who has spent more than ten years
+              supporting students applying to study in Ireland.{' '}
               {READY.about && (
                 <Link
                   to="/about"
@@ -258,15 +245,15 @@ export function LandingPage() {
         </Reveal>
       </Section>
 
-      <Section id="faq" tone="tint" eyebrow="FAQs" title="Quick answers" width="narrow">
+      <Section id="faq" tone="tint" eyebrow="FAQs" title="Questions, answered" width="narrow">
         <FaqAccordion items={FAQS} visible={4} />
         <p className="mt-6 text-sm">
           <Link to="/students#faq" className="font-semibold text-primary underline-offset-4 hover:underline">
-            More questions for students and parents →
+            Student and parent FAQs →
           </Link>
           {' · '}
           <Link to="/universities#faq" className="font-semibold text-primary underline-offset-4 hover:underline">
-            More for universities →
+            University FAQs →
           </Link>
         </p>
       </Section>

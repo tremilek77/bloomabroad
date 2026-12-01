@@ -18,8 +18,9 @@ const PATH = '/checklist'
 const TITLE = 'Free Ireland Readiness Checklist for Students | BloomAbroad'
 const DESCRIPTION =
   'Answer eight quick questions and get a personal list of what to prepare before you apply to study in Ireland, from English tests to documents. Free, 2 minutes.'
+// Brief, Fix 6b ("Not sure where to start?") and the checklist spec (page 16), word for word.
 const ANSWER =
-  'The Ireland Readiness Checklist is a free 2-minute quiz for students planning to study in Ireland. Answer eight questions and get a personal list of what to prepare, from English tests to documents. It is a starting point, not an assessment, and it gives no score or outcome.'
+  'Take our free 2-minute Ireland Readiness Checklist and get a personalised list of what to prepare, from English tests to documents. The checklist is a starting point, not an assessment.'
 
 const DETAILS_STEP = QUESTIONS.length
 const emailOk = (v: string) => z.email().safeParse(v).success
@@ -141,7 +142,7 @@ export function ChecklistPage() {
           </>
         }
         answer={ANSWER}
-        note="The checklist is free. The full assessment is paid. We don't ask about money or visa history."
+        note="It gives no score or outcome and asks nothing about money amounts or visa history."
       />
 
       <section className="px-6 pb-20 pt-4">

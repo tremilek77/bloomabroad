@@ -231,7 +231,7 @@ export function StudentWaitlistForm({
             />
           </Field>
 
-          <Field label="Email address" htmlFor="email" error={errors.email?.message}>
+          <Field label="Email" htmlFor="email" error={errors.email?.message}>
             <input
               id="email"
               type="email"
@@ -364,11 +364,7 @@ export function StudentWaitlistForm({
           <ConsentBox error={errors.consent?.message} inputProps={register('consent')} />
 
           <SubmitButton busy={isSubmitting}>Join the waitlist</SubmitButton>
-          <FormError message={submitError} />
-
-          <p className="text-center text-sm text-muted-foreground">
-            We only send launch updates, and you can unsubscribe at any time.
-          </p>
+          <FormError message={submitError} />
         </form>
       )}
     </WaitlistFrame>
