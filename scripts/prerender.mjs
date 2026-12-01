@@ -111,14 +111,14 @@ async function serveStatic(req, res) {
 
 const ROUTES = [
   { route: '/', file: 'index.html', expect: 'What is enrolment readiness', settle: 2000 },
-  { route: '/students', file: 'students.html', expect: 'Four steps to a clear answer', settle: 2000 },
+  { route: '/students', file: 'students.html', expect: 'Why check first', settle: 2000 },
   { route: '/universities', file: 'universities.html', expect: 'Four steps. One clear answer.', settle: 2000 },
   { route: '/checklist', file: 'checklist.html', expect: 'Question 1 of 8', settle: 1500 },
   { route: '/nigeria', file: 'nigeria.html', expect: 'Planning for September 2027', settle: 1500 },
   { route: '/pricing', file: 'pricing.html', expect: 'Founding member offer', settle: 1500 },
-  { route: '/verify', file: 'verify.html', expect: 'Where to find us', settle: 1500 },
-  { route: '/how-we-assess', file: 'how-we-assess.html', expect: 'How does an assessment work', settle: 1500 },
-  { route: '/enrolment-readiness', file: 'enrolment-readiness.html', expect: 'Terms you will see', settle: 1500 },
+  { route: '/verify', file: 'verify.html', expect: 'Our only websites', settle: 1500 },
+  { route: '/how-we-assess', file: 'how-we-assess.html', expect: 'Built on a decade of real data', settle: 1500 },
+  { route: '/enrolment-readiness', file: 'enrolment-readiness.html', expect: 'The two components', settle: 1500 },
   { route: '/privacy', file: 'privacy.html', expect: 'The short version', settle: 800 },
   { route: '/terms', file: 'terms.html', expect: 'What BloomAbroad is not', settle: 800 },
   { route: '/contact', file: 'contact.html', expect: 'Making sure it', settle: 800 },

@@ -2,19 +2,21 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, GraduationCap, Landmark } from 'lucide-react'
 import { Reveal } from '@/components/saasta/Reveal'
 
+// Wording from the brief: Fix 6a (buttons and waitlist line), Fix 6b and 6c (hero lines
+// and calls to action).
 const CHOICES = [
   {
     to: '/students#waitlist',
     icon: GraduationCap,
-    who: 'Students and families',
-    body: 'Find out where you stand before you apply. Students, parents and sponsors.',
-    cta: 'Join the student waitlist',
+    who: "I'm a student or parent",
+    body: 'Know where you stand before you apply.',
+    cta: 'Join the waitlist',
   },
   {
     to: '/universities#waitlist',
     icon: Landmark,
-    who: 'Universities and colleges',
-    body: 'Screen international applications consistently and early.',
+    who: 'I represent a university',
+    body: 'Enrolment readiness screening for international applications.',
     cta: 'Request early access',
   },
 ]
@@ -32,11 +34,10 @@ export function AudienceSplit() {
             Join the waitlist
           </p>
           <h2 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-heading md:text-5xl">
-            <span className="text-glimmer">Who's joining?</span>
+            <span className="text-glimmer">Be first in line</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            BloomAbroad launches in early 2027, starting with Ireland. Choose your side and we'll
-            take you to the right place.
+            BloomAbroad launches in early 2027, starting with Ireland.
           </p>
         </Reveal>
 

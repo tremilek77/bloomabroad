@@ -24,7 +24,7 @@ const schema = z.object({
   email: z.email('Enter a valid email address'),
   org: z.string().trim().min(1, 'Please enter your institution name'),
   jobTitle: z.string().trim().min(1, 'Please enter your job title'),
-  consent: z.boolean().refine((v) => v, 'Please tick the box to request early access'),
+  consent: z.boolean().refine((v) => v, 'Please tick the box to join the waitlist'),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -82,8 +82,7 @@ export function UniversityWaitlistForm({
       {done ? (
         <Success title="You're on the list.">
           <p className="text-sm text-muted-foreground">
-            Thanks for your interest. We'll be in touch with early-access updates, and you can
-            unsubscribe at any time.
+            Thanks for joining. We'll be in touch with early-access updates — no spam, unsubscribe anytime.
           </p>
         </Success>
       ) : (
@@ -99,7 +98,7 @@ export function UniversityWaitlistForm({
             />
           </Field>
 
-          <Field label="Work email address" htmlFor="email" error={errors.email?.message}>
+          <Field label="Email" htmlFor="email" error={errors.email?.message}>
             <input
               id="email"
               type="email"
@@ -134,12 +133,8 @@ export function UniversityWaitlistForm({
 
           <ConsentBox error={errors.consent?.message} inputProps={register('consent')} />
 
-          <SubmitButton busy={isSubmitting}>Request early access</SubmitButton>
-          <FormError message={submitError} />
-
-          <p className="text-center text-sm text-muted-foreground">
-            We only send early-access updates, and you can unsubscribe at any time.
-          </p>
+          <SubmitButton busy={isSubmitting}>Join the waitlist</SubmitButton>
+          <FormError message={submitError} />
         </form>
       )}
     </WaitlistFrame>

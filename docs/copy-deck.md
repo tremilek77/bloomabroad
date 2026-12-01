@@ -1,5 +1,7 @@
 # BloomAbroad copy deck: website-fit versions of the P1 and P2 pages
 
+> **Superseded (1 December 2026).** The client asked for her own wording to be used word for word. See `docs/copy-sources.md`. This deck is kept only as a record.
+
 Source: the 36-page brief (4 Nov 2026). Rewritten with the **copywriting**, **ai-seo (AEO)**,
 **seo-audit** and **schema** skills from `coreyhaines31/marketingskills`.
 

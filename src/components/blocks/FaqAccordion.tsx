@@ -49,12 +49,21 @@ export function FaqAccordion({ items, visible = 5 }: { items: Faq[]; visible?: n
                     {item.link && item.link.when !== false && (
                       <>
                         {' '}
-                        <Link
-                          to={item.link.to}
-                          className="font-medium text-primary underline underline-offset-4"
-                        >
-                          {item.link.label} →
-                        </Link>
+                        {/^(mailto:|https?:)/.test(item.link.to) ? (
+                          <a
+                            href={item.link.to}
+                            className="font-medium text-primary underline underline-offset-4"
+                          >
+                            {item.link.label} →
+                          </a>
+                        ) : (
+                          <Link
+                            to={item.link.to}
+                            className="font-medium text-primary underline underline-offset-4"
+                          >
+                            {item.link.label} →
+                          </Link>
+                        )}
                       </>
                     )}
                   </p>

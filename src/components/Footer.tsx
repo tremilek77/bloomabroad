@@ -22,21 +22,21 @@ type Column = { title: string; links: FooterLink[] }
 const STUDENT_COLUMN: Column = {
   title: 'For students and families',
   links: [
-    { label: 'Check your readiness', href: '/students' },
+    { label: 'For students and families', href: '/students' },
     { label: 'How it works', href: '/students#how' },
     { label: 'Free Ireland Readiness Checklist', href: '/checklist', ready: READY.checklist },
     { label: 'Pricing', href: '/pricing', ready: READY.pricing },
-    { label: 'Studying from Nigeria', href: '/nigeria' },
-    { label: 'Student FAQs', href: '/students#faq' },
+    { label: 'Studying in Ireland from Nigeria', href: '/nigeria' },
+    { label: 'FAQs', href: '/students#faq' },
   ],
 }
 
 const UNIVERSITY_COLUMN: Column = {
   title: 'For universities',
   links: [
-    { label: 'Enrolment readiness screening', href: '/universities' },
+    { label: 'For universities', href: '/universities' },
     { label: 'How it will work', href: '/universities#how' },
-    { label: 'University FAQs', href: '/universities#faq' },
+    { label: 'FAQs', href: '/universities#faq' },
     { label: 'Request early access', href: '/universities#waitlist' },
   ],
 }
@@ -47,14 +47,14 @@ const LEARN_COLUMN: Column = {
     { label: 'How we assess', href: '/how-we-assess' },
     { label: 'What is enrolment readiness?', href: '/enrolment-readiness' },
     { label: 'Guides', href: '/guides', ready: hasGuides },
-    { label: 'About us', href: '/about', ready: READY.about },
+    { label: 'About', href: '/about', ready: READY.about },
   ],
 }
 
 const SUPPORT_COLUMN: Column = {
   title: 'Trust and support',
   links: [
-    { label: "Verify it's really us", href: '/verify', ready: READY.verify },
+    { label: "Verify it's us", href: '/verify', ready: READY.verify },
     { label: 'Contact', href: '/contact' },
     { label: 'Complaints', href: '/complaints' },
   ],
@@ -66,10 +66,11 @@ function columnsFor(audience: Audience | null): Column[] {
   return [STUDENT_COLUMN, UNIVERSITY_COLUMN, LEARN_COLUMN, SUPPORT_COLUMN]
 }
 
+// Brief, Fix 6a trust strip, word for word.
 const FACTS = [
-  { icon: ShieldCheck, text: 'Independent. We take no commission from anyone.' },
-  { icon: Landmark, text: 'An Irish company, based in Cork.' },
-  { icon: MessageSquareText, text: 'Every result reviewed by an experienced consultant.' },
+  { icon: ShieldCheck, text: 'Independent: not an agent, no commission' },
+  { icon: Landmark, text: 'An Irish company based in Cork' },
+  { icon: MessageSquareText, text: 'Expert-reviewed results' },
 ]
 
 const linkCls = 'text-sm text-muted-foreground transition-colors hover:text-foreground'
@@ -90,8 +91,7 @@ export function Footer() {
               <span className="text-xl font-bold tracking-tight text-heading">BloomAbroad</span>
             </Link>
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-muted-foreground">
-              An independent readiness check for studying in Ireland, for students, families and
-              universities.
+              Helping students and universities get enrolment-ready.
             </p>
 
             <ul className="mt-6 space-y-3">
@@ -119,7 +119,7 @@ export function Footer() {
                   to={audience === 'students' ? '/universities' : '/students'}
                   className="font-semibold text-primary underline-offset-4 hover:underline"
                 >
-                  {audience === 'students' ? 'Are you a university? See how it works →' : 'Are you a student or parent? Start here →'}
+                  {audience === 'students' ? 'I represent a university →' : "I'm a student or parent →"}
                 </Link>
               </p>
             )}
