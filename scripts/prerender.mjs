@@ -131,7 +131,7 @@ const ROUTES = [
 
 // /about is a hidden draft until READY.about is switched on (preview builds show it).
 if (isReady('about') || showDraftsFromEnv()) {
-  ROUTES.push({ route: '/about', file: 'about.html', expect: 'Who is behind BloomAbroad', settle: 1500 })
+  ROUTES.push({ route: '/about', file: 'about.html', expect: 'husband-and-wife team', settle: 1500 })
 }
 
 // The guides hub, and one page per guide. Drafts are rendered only on preview

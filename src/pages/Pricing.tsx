@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { PageShell } from '@/components/PageShell'
@@ -15,12 +14,11 @@ import { usePageMeta } from '@/lib/seo'
 import { ORG_ID, useSchema, webPageNode } from '@/lib/schema'
 import { SITE_URL } from '@/lib/company'
 import {
-  CURRENCIES,
   FOUNDING_PLACES,
   LOCAL_PRICES_CONFIRMED,
   PRICES,
+  fmt,
   money,
-  type CurrencyId,
   type Money,
 } from '@/content/prices'
 import { READY } from '@/content/site'
@@ -31,6 +29,9 @@ const PATH = '/pricing'
 const TITLE = 'Pricing: Readiness Assessment from €30 | BloomAbroad'
 const DESCRIPTION =
   'One clear price, the same whatever your outcome. Readiness Assessment €30, Plus €65, with local prices in naira, shillings and cedis. First 100 pay less.'
+/** "₦49,000 · KSh 4,200 · GH₵ 380", as the brief lists local prices beside the euro price. */
+const localLine = (m: Money) => `${fmt.ngn(m)} · ${fmt.kes(m)} · ${fmt.ghs(m)}`
+
 // Brief, Fix 8: the page's opening line, word for word.
 const ANSWER = 'One clear price. No hidden fees, and the same price whatever your outcome.'
 
@@ -91,8 +92,6 @@ export function PricingPage() {
     ),
   ])
 
-  const [cur, setCur] = useState<CurrencyId>('eur')
-
   return (
     <PageShell>
       <Hero
@@ -112,56 +111,20 @@ export function PricingPage() {
       />
 
       <Section width="wide">
-        {/* Currency switcher */}
-        <div className="flex flex-col items-center gap-3">
-          <div
-            role="group"
-            aria-label="Show prices in"
-            className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-border bg-card p-1"
-          >
-            {CURRENCIES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                aria-pressed={cur === c.id}
-                onClick={() => setCur(c.id)}
-                className={cn(
-                  'rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                  cur === c.id
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-          {cur === 'ngn' && (
-            <Link to="/nigeria" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
-              Studying from Nigeria? See our Nigeria page →
-            </Link>
-          )}
-          {cur !== 'eur' && !LOCAL_PRICES_CONFIRMED && (
-            <p className="max-w-xl text-center text-sm text-muted-foreground">
-              Local prices are approximate. Checkout is in euro, and you'll always see the
-              exact amount before you pay.
-            </p>
-          )}
-        </div>
-
-        <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
+        {/* Brief, Fix 8: each tier shows the euro price with the local prices beside it. */}
+        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           <Tier
             name="Readiness Assessment"
-            price={money(PRICES.assessment, cur)}
-            founding={money(PRICES.foundingAssessment, cur)}
-            approx={cur !== 'eur' && !LOCAL_PRICES_CONFIRMED}
+            price={fmt.eur(PRICES.assessment)}
+            local={localLine(PRICES.assessment)}
+            founding={fmt.all(PRICES.foundingAssessment)}
             features={INCLUDED}
           />
           <Tier
             name="Readiness Assessment Plus"
-            price={money(PRICES.plus, cur)}
-            founding={money(PRICES.foundingPlus, cur)}
-            approx={cur !== 'eur' && !LOCAL_PRICES_CONFIRMED}
+            price={fmt.eur(PRICES.plus)}
+            local={localLine(PRICES.plus)}
+            founding={fmt.all(PRICES.foundingPlus)}
             lead="Everything in the Readiness Assessment, plus:"
             features={PLUS_EXTRA}
             featured
@@ -173,16 +136,19 @@ export function PricingPage() {
             <h2 className="text-lg font-bold text-heading">Founding member offer</h2>
             <p className="mt-2 text-base leading-relaxed text-foreground/90">
               The first {FOUNDING_PLACES} people to book from our waitlist pay a founding price:
-              Readiness Assessment {cur !== 'eur' && !LOCAL_PRICES_CONFIRMED && 'approx. '}
-              {money(PRICES.foundingAssessment, cur)}, Readiness Assessment Plus{' '}
-              {cur !== 'eur' && !LOCAL_PRICES_CONFIRMED && 'approx. '}
-              {money(PRICES.foundingPlus, cur)}. Bookings open in January 2027.
+              Readiness Assessment {fmt.all(PRICES.foundingAssessment)}, Readiness Assessment Plus{' '}
+              {fmt.all(PRICES.foundingPlus)}. Bookings open in January 2027.
             </p>
             <div className="mt-5">
               <ButtonLink to="#waitlist">Join the waitlist</ButtonLink>
             </div>
           </div>
         </Reveal>
+        <p className="mt-6 text-center text-sm">
+          <Link to="/nigeria" className="font-semibold text-primary underline-offset-4 hover:underline">
+            Studying in Ireland from Nigeria? →
+          </Link>
+        </p>
       </Section>
 
       <Section tone="tint" width="narrow">
@@ -264,17 +230,17 @@ export function PricingPage() {
 function Tier({
   name,
   price,
+  local,
   founding,
-  approx = false,
   lead,
   features,
   featured = false,
 }: {
   name: string
   price: string
+  /** The local prices, as the brief lists them: "₦49,000 · KSh 4,200 · GH₵ 380". */
+  local: string
   founding: string
-  /** Local price that isn't confirmed yet, so label it "approx." */
-  approx?: boolean
   lead?: string
   features: string[]
   featured?: boolean
@@ -288,13 +254,10 @@ function Tier({
         )}
       >
         <h2 className="text-lg font-bold text-heading">{name}</h2>
-        <p className="mt-4 text-4xl font-extrabold tracking-tight text-heading">
-          {approx && <span className="mr-1.5 text-base font-medium text-muted-foreground">approx.</span>}
-          {price}
-        </p>
-        <p className="mt-2 inline-flex w-fit rounded-full bg-signal/15 px-3 py-1 text-sm font-medium text-signal">
-          Founding price {approx && 'approx. '}
-          {founding}
+        <p className="mt-4 text-4xl font-extrabold tracking-tight text-heading">{price}</p>
+        <p className="mt-1 text-base font-medium text-muted-foreground">{local}</p>
+        <p className="mt-3 inline-flex w-fit rounded-full bg-signal/15 px-3 py-1 text-sm font-medium text-signal">
+          Founding price {founding}
         </p>
         {lead && <p className="mt-6 text-sm font-semibold text-heading">{lead}</p>}
         <ul className={cn('space-y-3 text-base leading-relaxed text-foreground/90', lead ? 'mt-3' : 'mt-6')}>

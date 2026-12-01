@@ -131,7 +131,7 @@ export const UNIVERSITY_FAQS: Faq[] = [
     q: 'What is the assessment based on?',
     // Dr Kolawole is named only once /about is live (agreed earlier). Until then the
     // brief's sentence is shown without his name, with nothing added in its place.
-    a: `A structured methodology${READY.about ? ' designed by Dr Olaniyi Kolawole, Methodology Adviser,' : ''} and built on more than ten years of documented student journeys from international student recruitment and migration advisory work: what was submitted, what happened, and why. The criteria were developed with input from international student directors at eight Irish universities and colleges.`,
+    a: `A structured methodology${READY.about ? ' designed by Dr Olaniyi Kolawole, Methodology Adviser, and' : ''} built on more than ten years of documented student journeys from international student recruitment and migration advisory work: what was submitted, what happened, and why. The criteria were developed with input from international student directors at eight Irish universities and colleges.`,
   },
   {
     q: 'How are findings validated?',

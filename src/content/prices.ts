@@ -44,8 +44,9 @@ export const CURRENCIES: { id: CurrencyId; label: string; country: string }[] = 
 export const money = (m: Money, cur: CurrencyId) => fmt[cur](m)
 
 /**
- * Whether Stripe has been confirmed to charge in naira, shillings and cedis
- * (brief, developer question 6). Until it has, /pricing says local prices are
- * approximate and that checkout is in euro. Flip to true once confirmed.
+ * Local prices are shown as the brief states them (Fix 8), with no "approximate" label: the
+ * client asked for this in December 2026. The brief's developer note still applies when
+ * checkout is built: if Stripe cannot charge in NGN, KES and GHS, set this to false and the
+ * "approximate" wording comes back on /pricing, /nigeria and in the FAQ.
  */
-export const LOCAL_PRICES_CONFIRMED = false
+export const LOCAL_PRICES_CONFIRMED = true

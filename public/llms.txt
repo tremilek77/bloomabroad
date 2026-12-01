@@ -12,6 +12,7 @@ BloomAbroad does not make admission, visa or immigration decisions, and no outco
 - [For students and families](https://bloomabroad.vercel.app/students): what the readiness check covers, how it works, FAQs
 - [For universities](https://bloomabroad.vercel.app/universities): enrolment readiness screening for international applications
 - [Study in Ireland FAQs](https://bloomabroad.vercel.app/study-in-ireland): answers for international students planning to study in Ireland or study abroad: eligibility, why applications are rejected, why visas are refused after an offer, and checking readiness before paying application fees
+- [About BloomAbroad](https://bloomabroad.vercel.app/about): the founder, Remi Kolawole, and the Methodology Adviser, Dr Olaniyi Kolawole
 - [How we assess](https://bloomabroad.vercel.app/how-we-assess): what the assessment is based on, how it works, the three outcomes, and what BloomAbroad is not
 - [What is enrolment readiness?](https://bloomabroad.vercel.app/enrolment-readiness): how well positioned an applicant is to secure a place, satisfy visa requirements, and complete their course, and its two components
 - [Studying in Ireland from Nigeria](https://bloomabroad.vercel.app/nigeria): readiness check for Nigerian students, with prices in naira

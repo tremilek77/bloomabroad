@@ -1,4 +1,4 @@
-import { ChevronDown, CircleAlert } from 'lucide-react'
+import { CircleAlert } from 'lucide-react'
 import { PageShell } from '@/components/PageShell'
 import { Hero } from '@/components/blocks/Hero'
 import { Section } from '@/components/blocks/Section'
@@ -16,8 +16,9 @@ const PATH = '/about'
 const TITLE = 'About BloomAbroad: Remi Kolawole and Dr Olaniyi Kolawole'
 const DESCRIPTION =
   'Meet the team behind BloomAbroad: founder Remi Kolawole, with 10+ years supporting Ireland-bound students, and Methodology Adviser Dr Olaniyi Kolawole.'
+// Brief, Fix 7 (page 20), word for word.
 const ANSWER =
-  'BloomAbroad was founded by Remi Kolawole, who has spent more than ten years supporting students applying to study in Ireland. Remi and her husband, Dr Olaniyi Kolawole, both came to Ireland, studied here and built their lives here over more than twenty years.'
+  "Remi and Olaniyi are a husband-and-wife team. They both came to Ireland, studied here and built their lives here, over more than twenty years. For more than a decade, they've supported students on the same path."
 
 /** The page is a hidden draft until READY.about is switched on (see content/site.ts). */
 const visible = READY.about || SHOW_DRAFTS
@@ -35,8 +36,8 @@ function AboutContent() {
   usePageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, noindex: !READY.about })
   useSchema('page', [
     { ...webPageNode(PATH, TITLE, DESCRIPTION), '@type': 'AboutPage' },
-    { ...founderNode(), description: PEOPLE[0].summary },
-    { ...adviserNode(), description: PEOPLE[1].summary },
+    { ...founderNode(), description: PEOPLE[0].bio[0] },
+    { ...adviserNode(), description: PEOPLE[1].bio[0] },
   ])
 
   return (
@@ -64,7 +65,7 @@ function AboutContent() {
         answer={ANSWER}
       />
 
-      <Section tone="plain" eyebrow="The team" title="Who is behind BloomAbroad">
+      <Section tone="plain" eyebrow="The team">
         <div className="space-y-16">
           {PEOPLE.map((p, i) => (
             <PersonBlock key={p.id} person={p} flip={i % 2 === 1} />
@@ -141,19 +142,11 @@ function PersonBlock({ person, flip }: { person: Person; flip: boolean }) {
           <p className="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-eyebrow">
             {person.role}
           </p>
-          <p className="mt-4 text-[18px] leading-relaxed text-foreground/90">{person.summary}</p>
-
-          <details className="group mt-4">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-primary">
-              {person.id === 'remi' ? 'Her background' : 'His background'}
-              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="mt-3 space-y-3 text-base leading-relaxed text-muted-foreground">
-              {person.background.map((b) => (
-                <p key={b}>{b}</p>
-              ))}
-            </div>
-          </details>
+          <div className="mt-4 space-y-4 text-[18px] leading-relaxed text-foreground/90">
+            {person.bio.map((b) => (
+              <p key={b.slice(0, 32)}>{b}</p>
+            ))}
+          </div>
 
           {person.quote && (
             <blockquote className="mt-6 border-l-[3px] border-l-[var(--signal)] pl-4">
