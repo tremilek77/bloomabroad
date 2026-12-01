@@ -118,7 +118,7 @@ function CountryPage({ c }: { c: CountryConfig }) {
           ))}
         </div>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          The founding price is for the first 100 waitlist members.
+          Founding price for the first 100 waitlist members.
           {approx &&
             ' Local prices are approximate. Checkout is in euro, and you will always see the exact amount before you pay.'}
           {READY.pricing && (

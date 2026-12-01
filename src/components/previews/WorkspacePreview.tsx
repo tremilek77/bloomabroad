@@ -43,7 +43,7 @@ export function WorkspacePreview() {
       </ul>
 
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-        Your team uploads applications already received. Admissions decisions stay with
+        Upload the applications you've received. Admissions decisions remain entirely with
         your institution.
       </p>
     </div>
