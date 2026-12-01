@@ -241,6 +241,11 @@ export function PricingPage() {
           <Link to="/terms" className="font-semibold text-primary underline-offset-4 hover:underline">
             See our Terms →
           </Link>
+          {READY.verify && (
+            <Link to="/verify" className="font-semibold text-primary underline-offset-4 hover:underline">
+              How to verify it's really us →
+            </Link>
+          )}
           {READY.checklist && (
             <Link to="/checklist" className="font-semibold text-primary underline-offset-4 hover:underline">
               Not sure yet? Start with our free Ireland Readiness Checklist →
