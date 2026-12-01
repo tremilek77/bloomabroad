@@ -13,13 +13,14 @@ import {
   useSchema,
   webPageNode,
 } from '@/lib/schema'
-import { VISA_DISCLAIMER, formatDate, getGuide, GUIDES } from '@/content/guides'
+import { ALL_GUIDES, GUIDES as GUIDES_PUBLIC, VISA_DISCLAIMER, formatDate, getAnyGuide, getGuide } from '@/content/guides'
 import { METHODOLOGY_ADVISER, READY } from '@/content/site'
 
 /** One guide: byline, short answer, contents, body, sources, then the next step. */
-export function GuidePage() {
+export function GuidePage({ review = false }: { review?: boolean } = {}) {
   const { slug = '' } = useParams()
-  const guide = getGuide(slug)
+  const guide = review ? getAnyGuide(slug) : getGuide(slug)
+  const base = review ? '/review' : '/guides'
   const navigate = useNavigate()
   const [html, setHtml] = useState<string | null>(null)
 
@@ -32,12 +33,12 @@ export function GuidePage() {
     }
   }, [slug])
 
-  const path = `/guides/${slug}`
+  const path = `${base}/${slug}`
   usePageMeta({
     title: guide?.title ?? 'Guide not found | BloomAbroad',
     description: guide?.description ?? '',
     path,
-    noindex: !guide || !guide.published,
+    noindex: review || !guide || !guide.published,
   })
   useSchema(
     'page',
@@ -48,7 +49,7 @@ export function GuidePage() {
           adviserNode(),
           breadcrumbNode([
             { name: 'Home', path: '/' },
-            { name: 'Guides', path: '/guides' },
+            { name: review ? 'Drafts for review' : 'Guides', path: base },
             { name: guide.h1, path },
           ]),
         ]
@@ -58,7 +59,7 @@ export function GuidePage() {
   if (!guide) return <NotFoundPage />
 
   const related = guide.related
-    .map((s) => GUIDES.find((g) => g.slug === s))
+    .map((s) => (review ? ALL_GUIDES : GUIDES_PUBLIC).find((g) => g.slug === s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g))
 
   // Links inside the article use plain /paths; open them without a page reload.
@@ -81,8 +82,8 @@ export function GuidePage() {
           >
             <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden />
             <span>
-              <strong>Draft.</strong> Not published and not yet reviewed by{' '}
-              {METHODOLOGY_ADVISER.name}. Visitors to the live site cannot see this page.
+              <strong>Draft for review.</strong> Not published and not yet reviewed by{' '}
+              {METHODOLOGY_ADVISER.name}. This page is unlisted and hidden from search engines.
             </span>
           </p>
         )}
@@ -96,8 +97,8 @@ export function GuidePage() {
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to="/guides" className="hover:text-foreground">
-                Guides
+              <Link to={base} className="hover:text-foreground">
+                {review ? 'Drafts for review' : 'Guides'}
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -260,7 +261,7 @@ export function GuidePage() {
               {related.map((r) => (
                 <li key={r.slug}>
                   <Link
-                    to={`/guides/${r.slug}`}
+                    to={`${base}/${r.slug}`}
                     className="group inline-flex items-center gap-2 font-medium text-primary"
                   >
                     <span className="underline-offset-4 group-hover:underline">{r.h1}</span>

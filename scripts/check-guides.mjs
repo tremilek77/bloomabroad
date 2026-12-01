@@ -85,7 +85,7 @@ for (const g of guides) {
   if (/AI[- ](driven|powered)/i.test(body)) errors.push('no "AI-driven" language')
   if (/free (readiness )?assessment/i.test(body)) errors.push('never imply the assessment is free')
   if (/\bLEO\b|TechFoundHer/.test(body)) errors.push('never name LEO or TechFoundHer')
-  if (/—/.test(body + meta.answer)) warnings.push('contains em dashes: rewrite them')
+  // Em dashes are allowed: the client's own text uses them, and her wording is kept word for word.
   if (/\bguarantee[sd]?\b/i.test(body) && !/(no|not|never|n't|cannot|can't)\W+(\w+\W+){0,3}guarantee/i.test(body))
     warnings.push('mentions "guarantee": make sure it never promises an outcome')
 

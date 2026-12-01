@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin
 Disallow: /old
 Disallow: /confirm
+Disallow: /review
 
 Sitemap: https://bloomabroad.vercel.app/sitemap.xml

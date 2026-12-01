@@ -3,27 +3,23 @@
 //   virtual:guides-meta  small list of each guide's details (hub, nav, links)
 //   virtual:guides-html  each guide's rendered body, loaded only on guide pages
 //
-// Drafts are included in dev and on builds with VITE_SHOW_DRAFTS=1 (Vercel
-// preview deployments), and left out of the production site.
+// Drafts are always bundled. On the live site they are reachable only through the
+// unlisted review area (/review), never through /guides, the hub, nav or sitemap.
 
-import { GUIDES_DIR, loadGuides, showDraftsFromEnv } from './lib/guides.mjs'
+import { GUIDES_DIR, loadGuides } from './lib/guides.mjs'
 
 const META = 'virtual:guides-meta'
 const HTML = 'virtual:guides-html'
 
 export function guidesPlugin() {
-  let includeDrafts = false
   return {
     name: 'bloomabroad-guides',
-    configResolved(config) {
-      includeDrafts = config.command === 'serve' || showDraftsFromEnv()
-    },
     resolveId(id) {
       if (id === META || id === HTML) return '\0' + id
     },
     load(id) {
       if (id !== '\0' + META && id !== '\0' + HTML) return
-      const guides = loadGuides({ includeDrafts })
+      const guides = loadGuides({ includeDrafts: true })
       if (id === '\0' + META) {
         const meta = guides.map((g) => ({
           slug: g.slug,
