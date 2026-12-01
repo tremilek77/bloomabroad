@@ -45,6 +45,7 @@ const LEARN_COLUMN: Column = {
   links: [
     { label: 'How we assess', href: '/how-we-assess' },
     { label: 'What is enrolment readiness?', href: '/enrolment-readiness' },
+    { label: 'Study in Ireland FAQs', href: '/study-in-ireland' },
     { label: 'Studying in Ireland from Nigeria', href: '/nigeria' },
     { label: 'Guides', href: '/guides', ready: hasGuides },
     { label: 'About', href: '/about', ready: READY.about },
@@ -73,7 +74,7 @@ const FACTS = [
   { icon: MessageSquareText, text: 'Expert-reviewed results' },
 ]
 
-const linkCls = 'text-sm text-muted-foreground transition-colors hover:text-foreground'
+const linkCls = 'text-sm leading-snug text-[color:var(--f-muted)] transition-colors hover:text-[color:var(--f-fg)]'
 
 export function Footer() {
   const { pathname } = useLocation()
@@ -81,43 +82,44 @@ export function Footer() {
   const columns = columnsFor(audience)
 
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="mx-auto max-w-6xl px-6 pb-8 pt-14">
-        <div className="grid gap-12">
-          {/* Brand and promises */}
-          <div>
+    <footer className="site-footer">
+      {/* Trust band: the brief's trust strip, one line on wide screens. */}
+      <div className="border-b border-[color:var(--f-line)]">
+        <ul className="mx-auto grid max-w-6xl gap-4 px-6 py-6 sm:grid-cols-3">
+          {FACTS.map((f) => (
+            <li key={f.text} className="flex items-center gap-3 text-sm font-medium">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[color:var(--f-chip)] text-[color:var(--f-accent)]">
+                <f.icon className="h-4 w-4" aria-hidden />
+              </span>
+              {f.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-6 pb-8 pt-12">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Brand */}
+          <div className="lg:col-span-3">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <BloomMark className="h-7 w-7" />
-              <span className="text-xl font-bold tracking-tight text-heading">BloomAbroad</span>
+              <BloomMark className="h-8 w-8" />
+              <span className="text-xl font-bold tracking-tight">BloomAbroad</span>
             </Link>
-            <p className="mt-4 max-w-xs text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-xs text-base leading-relaxed text-[color:var(--f-muted)]">
               Helping students and universities get enrolment-ready.
             </p>
-
-            <ul className="mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-x-10">
-              {FACTS.map((f) => (
-                <li key={f.text} className="flex items-start gap-3 text-sm text-foreground/90">
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-secondary text-signal">
-                    <f.icon className="h-4 w-4" aria-hidden />
-                  </span>
-                  {f.text}
-                </li>
-              ))}
-            </ul>
-
             <a
               href={`mailto:${COMPANY.helloEmail}`}
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--f-line)] px-4 py-2 text-sm font-medium transition-colors hover:border-[color:var(--f-accent)]"
             >
-              <Mail className="h-4 w-4" aria-hidden />
+              <Mail className="h-4 w-4 text-[color:var(--f-accent)]" aria-hidden />
               {COMPANY.helloEmail}
             </a>
-
             {audience && (
-              <p className="mt-4 text-sm">
+              <p className="mt-5 text-sm">
                 <Link
                   to={audience === 'students' ? '/universities' : '/students'}
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  className="font-semibold text-[color:var(--f-accent)] underline-offset-4 hover:underline"
                 >
                   {audience === 'students' ? 'I represent a university →' : "I'm a student or parent →"}
                 </Link>
@@ -128,11 +130,11 @@ export function Footer() {
           {/* Link columns */}
           <nav
             aria-label="Site"
-            className={`grid grid-cols-2 items-start gap-x-6 gap-y-10 sm:gap-x-8 ${columns.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}
+            className={`grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-9 ${columns.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}
           >
             {columns.map((col) => (
               <div key={col.title}>
-                <h2 className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.14em] text-eyebrow">
+                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[color:var(--f-accent)]">
                   {col.title}
                 </h2>
                 <ul className="mt-4 space-y-3">
@@ -151,62 +153,56 @@ export function Footer() {
           </nav>
         </div>
 
-        {/* Legal row */}
-        <div className="mt-12 flex flex-col gap-5 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
-          <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link to="/privacy" className={linkCls}>
-              Privacy Notice
-            </Link>
-            <Link to="/terms" className={linkCls}>
-              Terms of Service
-            </Link>
-            <Link to="/cookies" className={linkCls}>
-              Cookie Notice
-            </Link>
-            <button type="button" onClick={openCookieSettings} className={linkCls}>
-              Cookie settings
-            </button>
-            <Link to="/complaints" className={linkCls}>
-              Complaints
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-5">
-            {SOCIALS.length > 0 && (
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
-                {SOCIALS.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkCls}
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </div>
-            )}
-            <a
-              href="#top"
-              onClick={(e) => {
-                e.preventDefault()
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
-            >
-              <ArrowUp className="h-4 w-4" aria-hidden />
-              Back to top
-            </a>
+        {/* Legal and company */}
+        <div className="mt-12 border-t border-[color:var(--f-line)] pt-6">
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
+              <Link to="/privacy" className={linkCls}>
+                Privacy Notice
+              </Link>
+              <Link to="/terms" className={linkCls}>
+                Terms of Service
+              </Link>
+              <Link to="/cookies" className={linkCls}>
+                Cookie Notice
+              </Link>
+              <button type="button" onClick={openCookieSettings} className={linkCls}>
+                Cookie settings
+              </button>
+              <Link to="/complaints" className={linkCls}>
+                Complaints
+              </Link>
+            </nav>
+            <div className="flex items-center gap-5">
+              {SOCIALS.length > 0 && (
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {SOCIALS.map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+              <a
+                href="#top"
+                onClick={(e) => {
+                  e.preventDefault()
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--f-line)] px-3.5 py-2 text-sm font-medium transition-colors hover:border-[color:var(--f-accent)]"
+              >
+                <ArrowUp className="h-4 w-4" aria-hidden />
+                Back to top
+              </a>
+            </div>
           </div>
-        </div>
-
-        <div className="mt-6 space-y-1.5 text-sm text-muted-foreground">
-          <p>
-            BloomAbroad is a trading name of {COMPANY.legalName}, registered in Ireland. Company
-            no. {COMPANY.croNumber}. Registered office: {COMPANY.registeredOffice}.
-          </p>
-          <p>© 2026 {COMPANY.legalName}. All rights reserved.</p>
+          <div className="mt-6 space-y-1 text-[13px] leading-relaxed text-[color:var(--f-muted)]">
+            <p>
+              BloomAbroad is a trading name of {COMPANY.legalName}, registered in Ireland. Company no.{' '}
+              {COMPANY.croNumber} · Registered office: {COMPANY.registeredOffice}
+            </p>
+            <p>© 2026 {COMPANY.legalName}. All rights reserved.</p>
+          </div>
         </div>
       </div>
     </footer>

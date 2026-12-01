@@ -11,8 +11,9 @@ BloomAbroad does not make admission, visa or immigration decisions, and no outco
 ## Key pages
 - [For students and families](https://bloomabroad.vercel.app/students): what the readiness check covers, how it works, FAQs
 - [For universities](https://bloomabroad.vercel.app/universities): enrolment readiness screening for international applications
-- [How we assess](https://bloomabroad.vercel.app/how-we-assess): the methodology, the process, the three outcomes, and what BloomAbroad does not do
-- [What is enrolment readiness?](https://bloomabroad.vercel.app/enrolment-readiness): a plain-English definition, the two parts, and a glossary of Irish study terms
+- [Study in Ireland FAQs](https://bloomabroad.vercel.app/study-in-ireland): answers for international students planning to study in Ireland or study abroad: eligibility, why applications are rejected, why visas are refused after an offer, and checking readiness before paying application fees
+- [How we assess](https://bloomabroad.vercel.app/how-we-assess): what the assessment is based on, how it works, the three outcomes, and what BloomAbroad is not
+- [What is enrolment readiness?](https://bloomabroad.vercel.app/enrolment-readiness): how well positioned an applicant is to secure a place, satisfy visa requirements, and complete their course, and its two components
 - [Studying in Ireland from Nigeria](https://bloomabroad.vercel.app/nigeria): readiness check for Nigerian students, with prices in naira
 - [Pricing](https://bloomabroad.vercel.app/pricing): Readiness Assessment €30, Plus €65, founding prices, local prices in naira, shillings and cedis
 - [Free Ireland Readiness Checklist](https://bloomabroad.vercel.app/checklist): a free 2-minute quiz that returns a personal list of what to prepare. It is not an assessment

@@ -25,6 +25,7 @@ const PAGES = [
   { file: 'pricing.html', route: '/pricing', marketing: true },
   { file: 'verify.html', route: '/verify', marketing: true },
   { file: 'how-we-assess.html', route: '/how-we-assess', marketing: true },
+  { file: 'study-in-ireland.html', route: '/study-in-ireland', marketing: true },
   { file: 'enrolment-readiness.html', route: '/enrolment-readiness', marketing: true },
   { file: 'privacy.html', route: '/privacy' },
   { file: 'terms.html', route: '/terms' },

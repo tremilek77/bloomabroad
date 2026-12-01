@@ -32,12 +32,9 @@ export function Section({
         tone === 'card' && 'border-y border-border bg-card/40',
       )}
     >
-      <div
-        className={cn(
-          'mx-auto px-6 py-16 md:py-20',
-          width === 'wide' ? 'max-w-6xl' : 'max-w-3xl',
-        )}
-      >
+      {/* Every section shares the same outer width, so left edges line up down the page.
+          "narrow" only limits the reading width of its content. */}
+      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         {(eyebrow || title || lead) && (
           <Reveal>
             {eyebrow && (
@@ -57,7 +54,11 @@ export function Section({
             )}
           </Reveal>
         )}
-        {children && <div className={cn(title || lead || eyebrow ? 'mt-10' : '')}>{children}</div>}
+        {children && (
+          <div className={cn(title || lead || eyebrow ? 'mt-10' : '', width === 'narrow' && 'max-w-3xl')}>
+            {children}
+          </div>
+        )}
       </div>
     </section>
   )

@@ -47,7 +47,12 @@ export function Hero({
             </Reveal>
           )}
           <Reveal delay={0.06}>
-            <h1 className="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.25rem]">
+            <h1
+              className={cn(
+                'mt-6 max-w-2xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.25rem]',
+                centered && !aside && 'mx-auto',
+              )}
+            >
               {title}
             </h1>
           </Reveal>

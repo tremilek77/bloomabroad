@@ -22,6 +22,7 @@ const GuidePage = lazyPage(() => import('@/pages/Guide'), 'GuidePage')
 const PricingPage = lazyPage(() => import('@/pages/Pricing'), 'PricingPage')
 const VerifyPage = lazyPage(() => import('@/pages/Verify'), 'VerifyPage')
 const HowWeAssessPage = lazyPage(() => import('@/pages/HowWeAssess'), 'HowWeAssessPage')
+const StudyInIrelandPage = lazyPage(() => import('@/pages/StudyInIreland'), 'StudyInIrelandPage')
 const EnrolmentReadinessPage = lazyPage(
   () => import('@/pages/EnrolmentReadiness'),
   'EnrolmentReadinessPage',
@@ -97,6 +98,7 @@ function App() {
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/verify" element={<VerifyPage />} />
           <Route path="/how-we-assess" element={<HowWeAssessPage />} />
+          <Route path="/study-in-ireland" element={<StudyInIrelandPage />} />
           <Route path="/enrolment-readiness" element={<EnrolmentReadinessPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

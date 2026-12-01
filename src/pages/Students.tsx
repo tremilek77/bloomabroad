@@ -230,6 +230,11 @@ export function StudentsPage() {
         <div className="mt-4">
           <FaqAccordion items={PARENT_FAQS} visible={3} />
         </div>
+        <p className="mt-8 text-sm">
+          <Link to="/study-in-ireland" className="font-semibold text-primary underline-offset-4 hover:underline">
+            Studying in Ireland: your questions answered →
+          </Link>
+        </p>
       </Section>
 
       <StudentWaitlistForm />

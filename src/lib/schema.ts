@@ -28,6 +28,14 @@ export function organizationNode() {
     email: COMPANY.helloEmail,
     address: { '@type': 'PostalAddress', addressLocality: 'Cork', addressCountry: 'IE' },
     founder: { '@id': FOUNDER_ID },
+    areaServed: ['IE', 'NG', 'KE', 'GH'],
+    knowsAbout: [
+      'Study in Ireland',
+      'Studying abroad',
+      'Enrolment readiness',
+      'International student admissions',
+      'Irish study visa requirements',
+    ],
     // Only accounts that exist (brief, Fix 4). Empty until Remi supplies them.
     ...(SOCIALS.length ? { sameAs: SOCIALS.map((s) => s.href) } : {}),
   }

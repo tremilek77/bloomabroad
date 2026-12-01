@@ -31,7 +31,7 @@ import { FOUNDER, READY } from '@/content/site'
  * from the client's documents. Source for each is noted beside it.
  */
 
-const TITLE = 'Enrolment Readiness for Studying in Ireland | BloomAbroad'
+const TITLE = 'Study in Ireland: Enrolment Readiness Check | BloomAbroad'
 const DESCRIPTION =
   'BloomAbroad checks enrolment readiness for studying in Ireland, so students know where they stand before they apply. An Irish company based in Cork, Ireland.'
 
@@ -254,6 +254,10 @@ export function LandingPage() {
           {' · '}
           <Link to="/universities#faq" className="font-semibold text-primary underline-offset-4 hover:underline">
             University FAQs →
+          </Link>
+          {' · '}
+          <Link to="/study-in-ireland" className="font-semibold text-primary underline-offset-4 hover:underline">
+            Studying in Ireland: your questions answered →
           </Link>
         </p>
       </Section>

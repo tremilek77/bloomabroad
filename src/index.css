@@ -584,3 +584,20 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .guide-body th { font-weight: 700; color: var(--heading); background: color-mix(in oklab, var(--secondary) 55%, transparent); }
+
+/* ---- Site footer: a deep forest band in light mode, a darker panel in dark mode ---- */
+.site-footer {
+  --f-bg: oklch(23% 0.045 155);
+  --f-fg: oklch(97% 0.01 130);
+  --f-muted: oklch(85% 0.025 150);
+  --f-line: oklch(34% 0.04 155);
+  --f-chip: oklch(30% 0.05 155);
+  --f-accent: oklch(87% 0.12 155);
+  background: var(--f-bg);
+  color: var(--f-fg);
+}
+.saasta:not([data-theme='light']) .site-footer {
+  --f-bg: oklch(11% 0.01 150);
+  --f-line: oklch(24% 0.016 150);
+  --f-chip: oklch(19% 0.016 150);
+}
