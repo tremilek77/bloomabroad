@@ -1,4 +1,5 @@
 import guidesMeta, { type GuideMeta } from 'virtual:guides-meta'
+import { SHOW_DRAFTS } from '@/lib/drafts'
 
 /**
  * The guides, from the markdown files in src/content/guides (see
@@ -7,9 +8,17 @@ import guidesMeta, { type GuideMeta } from 'virtual:guides-meta'
  */
 export type Guide = GuideMeta
 
-export const GUIDES: Guide[] = guidesMeta
+/** Every guide, drafts included. Only the review area uses this on the live site. */
+export const ALL_GUIDES: Guide[] = guidesMeta
+
+/** What the public sees: published guides (plus drafts in dev and on preview builds). */
+export const GUIDES: Guide[] = SHOW_DRAFTS ? ALL_GUIDES : ALL_GUIDES.filter((g) => g.published)
 export const hasGuides = GUIDES.length > 0
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug)
+
+/** Drafts waiting for the client and Dr Kolawole, shown at /review. */
+export const DRAFT_GUIDES: Guide[] = ALL_GUIDES.filter((g) => !g.published)
+export const getAnyGuide = (slug: string) => ALL_GUIDES.find((g) => g.slug === slug)
 
 export const AUDIENCE_LABEL: Record<Guide['audience'], string> = {
   students: 'For students and families',
