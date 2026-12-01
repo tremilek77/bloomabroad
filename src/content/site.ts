@@ -9,7 +9,7 @@ export const READY = {
   // /public/team and set in content/team.ts, and add the /about line to public/llms.txt.
   // This flag also controls whether Dr Kolawole is NAMED on /universities, /verify and
   // the FAQ. Until it is true those pages describe the methodology without naming him.
-  about: false,
+  about: true, // Live (Dec 2026): permissions confirmed by the client; photos are placeholders until supplied
   pricing: true, // Gate B item 9
   verify: true, // Gate B item 7
   checklist: true, // Gate B item 5: the free Ireland Readiness Checklist
