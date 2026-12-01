@@ -4,5 +4,6 @@ Disallow: /admin
 Disallow: /old
 Disallow: /confirm
 Disallow: /review
+Disallow: /spa
 
 Sitemap: https://bloomabroad.vercel.app/sitemap.xml

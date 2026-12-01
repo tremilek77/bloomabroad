@@ -178,6 +178,13 @@ async function renderRoute(browser, baseUrl, { route, expect, settle }) {
 }
 
 async function main() {
+  // Keep an untouched copy of the app shell as spa.html BEFORE index.html is replaced by the
+  // prerendered homepage. vercel.json sends every address that has no file of its own
+  // (/confirm, /admin, /review, unknown pages) to it. Pointing that fallback at /index.html
+  // does not work with cleanUrls (Vercel redirects /index.html to /, so the rewrite 404s),
+  // and the shell also stops those pages inheriting the homepage's title and metadata.
+  await writeFile(path.join(distDir, 'spa.html'), await readFile(path.join(distDir, 'index.html')))
+
   const server = createServer((req, res) => {
     serveStatic(req, res).catch((err) => {
       res.writeHead(500)
