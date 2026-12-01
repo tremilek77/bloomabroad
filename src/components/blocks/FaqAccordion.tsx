@@ -28,7 +28,7 @@ export function FaqAccordion({ items, visible = 5 }: { items: Faq[]; visible?: n
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="group flex w-full items-start justify-between gap-4 py-5 text-left"
                 >
-                  <span className="text-[15px] font-semibold text-heading transition-colors group-hover:text-primary md:text-base">
+                  <span className="text-base font-semibold text-heading transition-colors group-hover:text-primary md:text-base">
                     {item.q}
                   </span>
                   <Plus
@@ -44,7 +44,7 @@ export function FaqAccordion({ items, visible = 5 }: { items: Faq[]; visible?: n
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="pb-6 pr-8 text-[15px] leading-relaxed text-muted-foreground">
+                  <p className="pb-6 pr-8 text-base leading-relaxed text-muted-foreground">
                     {item.a}
                     {item.link && item.link.when !== false && (
                       <>

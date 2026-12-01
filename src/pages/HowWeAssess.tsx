@@ -46,7 +46,7 @@ const faqs: Faq[] = [
   stu("Does a good outcome mean I'll get in?"),
 ].filter((f): f is Faq => Boolean(f))
 
-const prose = 'space-y-4 text-[17px] leading-relaxed text-foreground/85'
+const prose = 'space-y-4 text-[18px] leading-relaxed text-foreground/90'
 
 export function HowWeAssessPage() {
   usePageMeta({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -125,7 +125,7 @@ export function HowWeAssessPage() {
               <Reveal delay={i * 0.07} className="h-full">
                 <div className={`h-full rounded-2xl border p-5 ${o.cls}`}>
                   <h3 className="text-base font-bold text-heading">{o.name}</h3>
-                  <p className="mt-1.5 text-[15px] text-muted-foreground">{o.body}</p>
+                  <p className="mt-1.5 text-base text-muted-foreground">{o.body}</p>
                 </div>
               </Reveal>
             </li>

@@ -45,7 +45,7 @@ function Card({
           <Icon className="h-5 w-5" aria-hidden />
         </span>
         <h3 className="text-base font-bold text-heading">{title}</h3>
-        <div className="mt-2 space-y-2 text-[15px] leading-relaxed text-muted-foreground">
+        <div className="mt-2 space-y-2 text-base leading-relaxed text-muted-foreground">
           {children}
         </div>
       </div>
@@ -135,7 +135,7 @@ export function VerifyPage() {
             {NEVER.map((n) => (
               <li
                 key={n}
-                className="flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3.5 text-[15px] text-foreground"
+                className="flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3.5 text-base text-foreground"
               >
                 <Ban className="mt-0.5 h-5 w-5 shrink-0 text-destructive" aria-hidden />
                 {n}
@@ -147,7 +147,7 @@ export function VerifyPage() {
 
       <Section tone="tint" title="Who represents BloomAbroad" width="narrow">
         <Reveal>
-          <p className="flex gap-3 text-[16px] leading-relaxed text-foreground/85">
+          <p className="flex gap-3 text-base leading-relaxed text-foreground/90">
             <UserCheck className="mt-1 h-5 w-5 shrink-0 text-signal" aria-hidden />
             <span>
               {/* Dr Kolawole is named only once /about is live (agreed earlier). */}
@@ -162,7 +162,7 @@ export function VerifyPage() {
 
       <Section title="Not sure? Ask us first" width="narrow">
         <Reveal>
-          <p className="text-[16px] leading-relaxed text-foreground/85">
+          <p className="text-base leading-relaxed text-foreground/90">
             If a message, website or person claims to be BloomAbroad and something feels wrong,
             email{' '}
             <a href={`mailto:${COMPANY.helloEmail}`} className={linkCls}>
@@ -171,7 +171,7 @@ export function VerifyPage() {
             before you reply or pay. We'll tell you whether it's really us.
           </p>
           <h3 className="mt-10 text-lg font-bold text-heading">Report a scam</h3>
-          <p className="mt-2 text-[16px] leading-relaxed text-foreground/85">
+          <p className="mt-2 text-base leading-relaxed text-foreground/90">
             If you think you've been targeted, please tell us at{' '}
             <a href={`mailto:${COMPANY.helloEmail}`} className={linkCls}>
               {COMPANY.helloEmail}

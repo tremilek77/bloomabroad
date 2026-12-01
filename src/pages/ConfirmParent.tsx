@@ -41,7 +41,7 @@ export function ConfirmParentPage() {
             <h1 className="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">
               Please confirm
             </h1>
-            <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               A young person has joined the BloomAbroad waitlist and given us
               your email address as their parent or guardian. Because they're
               under 18, we need your OK before we send them anything.
@@ -132,7 +132,7 @@ function Result({
       <h1 className="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">
         {title}
       </h1>
-      <p className="text-[15px] leading-relaxed text-muted-foreground">{children}</p>
+      <p className="text-base leading-relaxed text-muted-foreground">{children}</p>
     </div>
   )
 }

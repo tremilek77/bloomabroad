@@ -22,7 +22,7 @@ export function IconList({
     <Reveal delay={delay} className="h-full">
       <div className="h-full rounded-2xl border border-border bg-card p-6">
         <h3 className="text-base font-bold text-heading">{title}</h3>
-        <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/85">
+        <ul className="mt-4 space-y-3 text-base leading-relaxed text-foreground/90">
           {items.map((t) => (
             <li key={t} className="flex gap-3">
               <Icon

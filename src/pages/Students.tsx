@@ -145,7 +145,7 @@ export function StudentsPage() {
               <Reveal delay={i * 0.07} className="h-full">
                 <div className={`h-full rounded-2xl border p-5 ${o.cls}`}>
                   <h3 className="text-base font-bold text-heading">{o.name}</h3>
-                  <p className="mt-1.5 text-[15px] text-muted-foreground">{o.body}</p>
+                  <p className="mt-1.5 text-base text-muted-foreground">{o.body}</p>
                 </div>
               </Reveal>
             </li>
@@ -164,7 +164,7 @@ export function StudentsPage() {
                 </span>
                 <div>
                   <h3 className="text-base font-bold text-heading">{q}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{faq(q).a}</p>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">{faq(q).a}</p>
                 </div>
               </div>
             </Reveal>
@@ -203,7 +203,7 @@ export function StudentsPage() {
       </Section>
 
       <Section title="Good to know" width="narrow">
-        <p className="text-[17px] leading-relaxed text-foreground/85">
+        <p className="text-[18px] leading-relaxed text-foreground/90">
           BloomAbroad shows you where you stand. It doesn't make admission, visa or immigration
           decisions, and no one can guarantee those.{' '}
           {READY.verify && (

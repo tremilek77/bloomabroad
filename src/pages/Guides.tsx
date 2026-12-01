@@ -32,7 +32,7 @@ function GuideCard({ g, delay }: { g: Guide; delay: number }) {
             </span>
           )}
           <h3 className="text-lg font-bold leading-snug text-heading">{g.h1}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{g.description}</p>
+          <p className="mt-2 text-base leading-relaxed text-muted-foreground">{g.description}</p>
           <p className="mt-auto flex items-center justify-between pt-5 text-sm text-muted-foreground">
             <span>
               {g.readingMinutes} min read · Reviewed {formatDate(g.reviewed)}

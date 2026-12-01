@@ -20,19 +20,18 @@ type FooterLink = { label: string; href: string; ready?: boolean }
 type Column = { title: string; links: FooterLink[] }
 
 const STUDENT_COLUMN: Column = {
-  title: 'For students and families',
+  title: 'Students',
   links: [
     { label: 'For students and families', href: '/students' },
     { label: 'How it works', href: '/students#how' },
     { label: 'Free Ireland Readiness Checklist', href: '/checklist', ready: READY.checklist },
     { label: 'Pricing', href: '/pricing', ready: READY.pricing },
-    { label: 'Studying in Ireland from Nigeria', href: '/nigeria' },
     { label: 'FAQs', href: '/students#faq' },
   ],
 }
 
 const UNIVERSITY_COLUMN: Column = {
-  title: 'For universities',
+  title: 'Universities',
   links: [
     { label: 'For universities', href: '/universities' },
     { label: 'How it will work', href: '/universities#how' },
@@ -46,13 +45,14 @@ const LEARN_COLUMN: Column = {
   links: [
     { label: 'How we assess', href: '/how-we-assess' },
     { label: 'What is enrolment readiness?', href: '/enrolment-readiness' },
+    { label: 'Studying in Ireland from Nigeria', href: '/nigeria' },
     { label: 'Guides', href: '/guides', ready: hasGuides },
     { label: 'About', href: '/about', ready: READY.about },
   ],
 }
 
 const SUPPORT_COLUMN: Column = {
-  title: 'Trust and support',
+  title: 'Support',
   links: [
     { label: "Verify it's us", href: '/verify', ready: READY.verify },
     { label: 'Contact', href: '/contact' },
@@ -83,20 +83,20 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto max-w-6xl px-6 pb-8 pt-14">
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_2fr]">
+        <div className="grid gap-12">
           {/* Brand and promises */}
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
               <BloomMark className="h-7 w-7" />
               <span className="text-xl font-bold tracking-tight text-heading">BloomAbroad</span>
             </Link>
-            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-xs text-base leading-relaxed text-muted-foreground">
               Helping students and universities get enrolment-ready.
             </p>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap md:gap-x-10">
               {FACTS.map((f) => (
-                <li key={f.text} className="flex items-start gap-3 text-sm text-foreground/85">
+                <li key={f.text} className="flex items-start gap-3 text-sm text-foreground/90">
                   <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-secondary text-signal">
                     <f.icon className="h-4 w-4" aria-hidden />
                   </span>
@@ -128,11 +128,11 @@ export function Footer() {
           {/* Link columns */}
           <nav
             aria-label="Site"
-            className={`grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 ${columns.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+            className={`grid grid-cols-2 items-start gap-x-6 gap-y-10 sm:gap-x-8 ${columns.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}
           >
             {columns.map((col) => (
               <div key={col.title}>
-                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-eyebrow">
+                <h2 className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.14em] text-eyebrow">
                   {col.title}
                 </h2>
                 <ul className="mt-4 space-y-3">

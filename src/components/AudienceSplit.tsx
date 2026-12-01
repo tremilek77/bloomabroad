@@ -53,7 +53,7 @@ export function AudienceSplit() {
                     <c.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="text-lg font-bold text-heading">{c.who}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{c.body}</p>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">{c.body}</p>
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">
                     {c.cta}
                     <ArrowRight className="h-4 w-4" aria-hidden />

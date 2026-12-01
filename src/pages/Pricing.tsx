@@ -171,7 +171,7 @@ export function PricingPage() {
         <Reveal>
           <div className="mx-auto mt-10 max-w-4xl rounded-2xl border border-signal/30 bg-signal/10 p-6 text-center">
             <h2 className="text-lg font-bold text-heading">Founding member offer</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-foreground/85">
+            <p className="mt-2 text-base leading-relaxed text-foreground/90">
               The first {FOUNDING_PLACES} people to book from our waitlist pay a founding price:
               Readiness Assessment {cur !== 'eur' && !LOCAL_PRICES_CONFIRMED && 'approx. '}
               {money(PRICES.foundingAssessment, cur)}, Readiness Assessment Plus{' '}
@@ -297,7 +297,7 @@ function Tier({
           {founding}
         </p>
         {lead && <p className="mt-6 text-sm font-semibold text-heading">{lead}</p>}
-        <ul className={cn('space-y-3 text-[15px] leading-relaxed text-foreground/85', lead ? 'mt-3' : 'mt-6')}>
+        <ul className={cn('space-y-3 text-base leading-relaxed text-foreground/90', lead ? 'mt-3' : 'mt-6')}>
           {features.map((f) => (
             <li key={f} className="flex gap-3">
               <Check className="mt-1 h-4 w-4 shrink-0 text-signal" aria-hidden />

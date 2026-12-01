@@ -19,7 +19,7 @@ export function NotFoundPage() {
         <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-heading">
           We couldn't find that page
         </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
           It may have moved, or the link may be mistyped.
         </p>
         <p className="mt-8">

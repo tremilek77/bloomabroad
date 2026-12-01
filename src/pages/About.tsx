@@ -141,14 +141,14 @@ function PersonBlock({ person, flip }: { person: Person; flip: boolean }) {
           <p className="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-eyebrow">
             {person.role}
           </p>
-          <p className="mt-4 text-[17px] leading-relaxed text-foreground/90">{person.summary}</p>
+          <p className="mt-4 text-[18px] leading-relaxed text-foreground/90">{person.summary}</p>
 
           <details className="group mt-4">
             <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-primary">
               {person.id === 'remi' ? 'Her background' : 'His background'}
               <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
             </summary>
-            <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+            <div className="mt-3 space-y-3 text-base leading-relaxed text-muted-foreground">
               {person.background.map((b) => (
                 <p key={b}>{b}</p>
               ))}
