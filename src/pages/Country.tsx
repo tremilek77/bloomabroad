@@ -140,7 +140,7 @@ function CountryPage({ c }: { c: CountryConfig }) {
                 <CalendarClock className="h-5 w-5" aria-hidden />
               </span>
               <h3 className="text-base font-bold text-heading">Planning for September 2027?</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                 Many Irish courses recruit on a rolling basis, so the earlier you know where you stand,
                 the more options you keep open.
               </p>
@@ -152,7 +152,7 @@ function CountryPage({ c }: { c: CountryConfig }) {
                 <ShieldCheck className="h-5 w-5" aria-hidden />
               </span>
               <h3 className="text-base font-bold text-heading">Stay safe</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                 We only take payment through our secure checkout on bloomabroad.ie. We will never ask
                 you for money to "show funds".
               </p>

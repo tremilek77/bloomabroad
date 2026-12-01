@@ -51,13 +51,13 @@ export function H3({ children }: { children: ReactNode }) {
 
 export function P({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-3 text-[15px] leading-relaxed text-foreground/85">{children}</p>
+    <p className="mt-3 text-base leading-relaxed text-foreground/90">{children}</p>
   )
 }
 
 export function UL({ children }: { children: ReactNode }) {
   return (
-    <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-foreground/85 marker:text-signal">
+    <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-foreground/90 marker:text-signal">
       {children}
     </ul>
   )
@@ -65,7 +65,7 @@ export function UL({ children }: { children: ReactNode }) {
 
 export function OL({ children }: { children: ReactNode }) {
   return (
-    <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] leading-relaxed text-foreground/85 marker:font-semibold marker:text-signal">
+    <ol className="mt-3 list-decimal space-y-2 pl-5 text-base leading-relaxed text-foreground/90 marker:font-semibold marker:text-signal">
       {children}
     </ol>
   )

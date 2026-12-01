@@ -117,6 +117,7 @@ const ROUTES = [
   { route: '/nigeria', file: 'nigeria.html', expect: 'Planning for September 2027', settle: 1500 },
   { route: '/pricing', file: 'pricing.html', expect: 'Founding member offer', settle: 1500 },
   { route: '/verify', file: 'verify.html', expect: 'Our only websites', settle: 1500 },
+  { route: '/study-in-ireland', file: 'study-in-ireland.html', expect: 'How do I know if I am eligible', settle: 1500 },
   { route: '/how-we-assess', file: 'how-we-assess.html', expect: 'Built on a decade of real data', settle: 1500 },
   { route: '/enrolment-readiness', file: 'enrolment-readiness.html', expect: 'The two components', settle: 1500 },
   { route: '/privacy', file: 'privacy.html', expect: 'The short version', settle: 800 },

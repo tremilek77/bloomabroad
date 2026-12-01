@@ -31,7 +31,7 @@ const faqs: Faq[] = [
   { q: 'Does BloomAbroad guarantee admission or a visa?', a: NO_GUARANTEE.join(' ') },
 ]
 
-const prose = 'space-y-4 text-[17px] leading-relaxed text-foreground/85'
+const prose = 'space-y-4 text-[18px] leading-relaxed text-foreground/90'
 
 export function EnrolmentReadinessPage() {
   usePageMeta({ title: TITLE, description: DESCRIPTION, path: PATH })
@@ -94,7 +94,7 @@ export function EnrolmentReadinessPage() {
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-3xl text-[17px] leading-relaxed text-foreground/85">
+        <p className="mt-6 max-w-3xl text-[18px] leading-relaxed text-foreground/90">
           Meeting the entry requirements is only the start. Enrolment readiness looks at the
           whole picture, including your application and your immigration readiness, so gaps are
           spotted before they cost time and money.
@@ -107,12 +107,12 @@ export function EnrolmentReadinessPage() {
             <Reveal key={c.name} delay={i * 0.07} className="h-full">
               <div className="h-full rounded-2xl border border-border bg-card p-6">
                 <h3 className="text-lg font-bold text-heading">{c.name}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{c.def}</p>
+                <p className="mt-2 text-base leading-relaxed text-muted-foreground">{c.def}</p>
               </div>
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 max-w-3xl text-[17px] leading-relaxed text-foreground/85">{ER_WHAT[1]}</p>
+        <p className="mt-6 max-w-3xl text-[18px] leading-relaxed text-foreground/90">{ER_WHAT[1]}</p>
       </Section>
 
       <Section title="Why does it matter?" width="narrow">

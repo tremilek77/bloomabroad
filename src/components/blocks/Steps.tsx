@@ -13,7 +13,7 @@ export function Steps({ steps }: { steps: Step[] }) {
               {i + 1}
             </div>
             <h3 className="mt-4 text-base font-bold text-heading">{s.title}</h3>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">
               {s.body}
             </p>
           </li>

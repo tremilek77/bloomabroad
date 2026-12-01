@@ -111,7 +111,7 @@ export function UniversitiesPage() {
       </Section>
 
       <Section tone="tint" title="Built on a decade of real data and real expertise.">
-        <div className="max-w-3xl space-y-4 text-[16px] leading-relaxed text-foreground/85">
+        <div className="max-w-3xl space-y-4 text-base leading-relaxed text-foreground/90">
           <p>
             BloomAbroad is built on more than ten years of documented student journeys from
             international student recruitment and migration advisory work: what was submitted,

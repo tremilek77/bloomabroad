@@ -207,7 +207,7 @@ export function ChecklistPage() {
                     <label
                       key={o}
                       className={cn(
-                        'flex cursor-pointer items-center gap-3 rounded-xl border border-input px-4 py-3.5 text-[15px] text-foreground transition-colors hover:bg-secondary/50',
+                        'flex cursor-pointer items-center gap-3 rounded-xl border border-input px-4 py-3.5 text-base text-foreground transition-colors hover:bg-secondary/50',
                         'has-[:checked]:bg-primary/10 has-[:checked]:ring-2 has-[:checked]:ring-primary',
                       )}
                     >
@@ -407,7 +407,7 @@ function Results({ result }: { result: Result }) {
 
       <ol className="mt-6 space-y-3">
         {result.items.map((item, i) => (
-          <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-foreground">
+          <li key={item} className="flex gap-3 text-base leading-relaxed text-foreground">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-signal">
               {i + 1}
             </span>

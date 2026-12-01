@@ -31,7 +31,7 @@ import { FOUNDER, READY } from '@/content/site'
  * from the client's documents. Source for each is noted beside it.
  */
 
-const TITLE = 'Enrolment Readiness for Studying in Ireland | BloomAbroad'
+const TITLE = 'Study in Ireland: Enrolment Readiness Check | BloomAbroad'
 const DESCRIPTION =
   'BloomAbroad checks enrolment readiness for studying in Ireland, so students know where they stand before they apply. An Irish company based in Cork, Ireland.'
 
@@ -133,7 +133,7 @@ export function LandingPage() {
         title="What is enrolment readiness?"
         lead="Meeting the entry requirements is only the start. Enrolment readiness looks at the whole picture, including your application and your immigration readiness, so gaps are spotted before they cost time and money."
       >
-        <p className="max-w-3xl text-[17px] leading-relaxed text-foreground/85">
+        <p className="max-w-3xl text-[18px] leading-relaxed text-foreground/90">
           {ENROLMENT_READINESS_DEFINITION}
         </p>
         <ol className="mt-6 grid gap-5 md:grid-cols-3">
@@ -173,7 +173,7 @@ export function LandingPage() {
                     <w.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="text-base font-bold text-heading">{w.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{w.body}</p>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">{w.body}</p>
                   <span className="mt-auto pt-4 text-sm font-semibold text-primary">{w.cta} →</span>
                 </Link>
               </Reveal>
@@ -191,7 +191,7 @@ export function LandingPage() {
             <Reveal key={col.who} delay={i * 0.07} className="h-full">
               <div className="h-full rounded-2xl border border-border bg-card p-6">
                 <h3 className="text-lg font-bold text-heading">{col.who}</h3>
-                <ol className="mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/85">
+                <ol className="mt-4 space-y-3 text-base leading-relaxed text-foreground/90">
                   {col.steps.map((s, n) => (
                     <li key={s.title} className="flex gap-3">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-signal">
@@ -254,6 +254,10 @@ export function LandingPage() {
           {' · '}
           <Link to="/universities#faq" className="font-semibold text-primary underline-offset-4 hover:underline">
             University FAQs →
+          </Link>
+          {' · '}
+          <Link to="/study-in-ireland" className="font-semibold text-primary underline-offset-4 hover:underline">
+            Studying in Ireland: your questions answered →
           </Link>
         </p>
       </Section>

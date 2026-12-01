@@ -125,7 +125,7 @@
   --secondary-foreground: oklch(96% 0.01 130);
 
   --muted: oklch(24% 0.016 150);
-  --muted-foreground: oklch(72% 0.02 140);
+  --muted-foreground: oklch(80% 0.02 140);
 
   --accent: oklch(88% 0.19 128);             /* lime */
   --accent-foreground: oklch(20% 0.05 140);
@@ -177,7 +177,7 @@
   --secondary-foreground: oklch(30% 0.06 152);
 
   --muted: oklch(96% 0.018 135);
-  --muted-foreground: oklch(45% 0.03 150);    /* readable gray-green */
+  --muted-foreground: oklch(38% 0.03 150);    /* gray-green, darkened for legibility */
 
   --accent: oklch(58% 0.16 150);              /* vivid emerald */
   --accent-foreground: oklch(99% 0.01 130);
@@ -252,6 +252,19 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+}
+
+/* Type scale (client asked for larger, easier-to-read text, Dec 2026).
+   Every text-xs / sm / base / lg on the site grows by about 2px, with looser line height. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.65;
 }
 
 /* ================================================================== */
@@ -520,7 +533,7 @@ body {
 
 /* ---- Guides: article body (rendered from markdown) ---------------------- */
 .guide-body {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.75;
   color: var(--foreground);
 }
@@ -571,3 +584,20 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .guide-body th { font-weight: 700; color: var(--heading); background: color-mix(in oklab, var(--secondary) 55%, transparent); }
+
+/* ---- Site footer: a deep forest band in light mode, a darker panel in dark mode ---- */
+.site-footer {
+  --f-bg: oklch(23% 0.045 155);
+  --f-fg: oklch(97% 0.01 130);
+  --f-muted: oklch(85% 0.025 150);
+  --f-line: oklch(34% 0.04 155);
+  --f-chip: oklch(30% 0.05 155);
+  --f-accent: oklch(87% 0.12 155);
+  background: var(--f-bg);
+  color: var(--f-fg);
+}
+.saasta:not([data-theme='light']) .site-footer {
+  --f-bg: oklch(11% 0.01 150);
+  --f-line: oklch(24% 0.016 150);
+  --f-chip: oklch(19% 0.016 150);
+}

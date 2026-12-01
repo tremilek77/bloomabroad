@@ -16,6 +16,7 @@ const pages = [
   ['/universities', 'monthly', '0.9'],
   ['/pricing', 'monthly', '0.8'],
   ['/nigeria', 'monthly', '0.8'],
+  ['/study-in-ireland', 'monthly', '0.9'],
   ['/how-we-assess', 'monthly', '0.8'],
   ['/enrolment-readiness', 'monthly', '0.8'],
   ['/checklist', 'monthly', '0.8'],

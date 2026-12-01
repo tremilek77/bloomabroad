@@ -129,13 +129,13 @@ export function GuidePage() {
           <p className="text-xs font-bold uppercase tracking-[0.12em] text-eyebrow">
             The short answer
           </p>
-          <p className="mt-2 text-[17px] leading-relaxed text-heading">{guide.answer}</p>
+          <p className="mt-2 text-[18px] leading-relaxed text-heading">{guide.answer}</p>
         </div>
 
         {guide.headings.length >= 3 && (
           <nav aria-label="On this page" className="mt-8">
             <p className="text-sm font-bold text-heading">On this page</p>
-            <ol className="mt-2 space-y-1.5 text-[15px]">
+            <ol className="mt-2 space-y-1.5 text-base">
               {guide.headings.map((h) => (
                 <li key={h.id}>
                   <a
@@ -168,7 +168,7 @@ export function GuidePage() {
             <p className="mt-2 text-sm text-muted-foreground">
               Rules change. Always check the official page before you act.
             </p>
-            <ul className="mt-4 space-y-2 text-[15px]">
+            <ul className="mt-4 space-y-2 text-base">
               {guide.sources.map((s) => (
                 <li key={s.url}>
                   <a

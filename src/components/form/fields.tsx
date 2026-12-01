@@ -60,7 +60,7 @@ export function Select({
 
 export function inputCls(invalid: boolean) {
   return cn(
-    'w-full rounded-xl border bg-card px-4 py-3 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60',
+    'w-full rounded-xl border bg-card px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/60',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0',
     invalid ? 'border-destructive' : 'border-input',
   )

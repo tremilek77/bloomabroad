@@ -27,7 +27,7 @@ export function TrustStrip({
           <li key={s.value}>
             <Reveal delay={i * 0.06}>
               <div className="px-2 py-5 text-center">
-                <div className="text-[15px] font-bold tracking-tight text-signal sm:text-base">
+                <div className="text-base font-bold tracking-tight text-signal sm:text-base">
                   {s.value}
                 </div>
                 {s.label && (

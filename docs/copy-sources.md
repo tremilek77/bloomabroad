@@ -33,6 +33,7 @@ rewrite for website fit, which the client has rejected.
 | /nigeria | Brief, Fix 14 /nigeria page text (page 33) |
 | /checklist | Brief, Fix 6b and the checklist spec (pages 16 to 18) |
 | /how-we-assess | FAQ document ("What is a BloomAbroad assessment based on?"), brief Fix 6c, the steps, outcomes, Terms section 3, Fix 10 FAQs |
+| /study-in-ireland | Every question and answer from "FAQs for Students", word for word. The brief (Fix 10) says these longer student FAQs move to the guides area. Only the page title, anchors and links are ours |
 | /enrolment-readiness | FAQ document ("What is enrolment readiness...", "Does BloomAbroad guarantee..."), brief Fix 6a |
 | FAQs everywhere | Brief, Fix 10, word for word (`src/content/faqs.ts`) |
 | Forms | Brief, Fix 1: labels, button "Join the waitlist", consent wording, confirmations |
@@ -55,3 +56,11 @@ rewrite for website fit, which the client has rejected.
 - `check-seo.mjs` no longer bans em dashes, because the client's text uses them.
 - `check-voice.mjs` reports only and never fails the build. Use it on new copy before proposing it to
   the client, not on her own text.
+
+## Search additions (December 2026)
+
+Added without changing any visible wording: the homepage title now starts "Study in Ireland", the
+new /study-in-ireland page carries her FAQ document as FAQ structured data, the organisation's
+structured data lists the topics it covers (study in Ireland, studying abroad, enrolment readiness,
+international admissions, Irish study visa requirements), and llms.txt, the sitemap and the footer
+link to the new page.

@@ -34,7 +34,7 @@ export function CardGrid({
                 </span>
               )}
               <h3 className="text-base font-bold text-heading">{c.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                 {c.body}
               </p>
             </div>
