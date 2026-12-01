@@ -13,13 +13,13 @@ import { Reveal } from '@/components/saasta/Reveal'
 import { usePageMeta } from '@/lib/seo'
 import { faqNode, useSchema, webPageNode } from '@/lib/schema'
 import {
-  ENROLMENT_READINESS_DEFINITION,
   ENROLMENT_READINESS_GOALS,
   PARENT_FAQS,
   STUDENT_FAQS,
   type Faq,
 } from '@/content/faqs'
 import { STUDENT_STEPS, UNIVERSITY_STEPS } from '@/content/steps'
+import { COMPONENTS, ER_WHAT } from '@/content/clientDocs'
 import { FOUNDER, READY } from '@/content/site'
 
 /*
@@ -133,9 +133,8 @@ export function LandingPage() {
         title="What is enrolment readiness?"
         lead="Meeting the entry requirements is only the start. Enrolment readiness looks at the whole picture, including your application and your immigration readiness, so gaps are spotted before they cost time and money."
       >
-        <p className="max-w-3xl text-[18px] leading-relaxed text-foreground/90">
-          {ENROLMENT_READINESS_DEFINITION}
-        </p>
+        {/* The client's definition, word for word ("FAQs for Students"). */}
+        <p className="max-w-3xl text-[18px] leading-relaxed text-foreground/90">{ER_WHAT[0]}</p>
         <ol className="mt-6 grid gap-5 md:grid-cols-3">
           {ENROLMENT_READINESS_GOALS.map((g, i) => (
             <li key={g}>
@@ -150,6 +149,20 @@ export function LandingPage() {
             </li>
           ))}
         </ol>
+        {/* Its two components, defined in the client's words. */}
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {COMPONENTS.map((c, i) => (
+            <Reveal key={c.name} delay={i * 0.07} className="h-full">
+              <div className="h-full rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-lg font-bold text-heading">{c.name}</h3>
+                <p className="mt-2 text-base leading-relaxed text-muted-foreground">{c.def}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground/90">
+          Both are assessed together, because strength in one does not offset weakness in the other.
+        </p>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
           <Link to="/students#how" className="text-primary underline-offset-4 hover:underline">
             How it works →
