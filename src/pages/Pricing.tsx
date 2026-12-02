@@ -115,6 +115,7 @@ export function PricingPage() {
         {/* Brief, Fix 8: each tier shows the euro price with the local prices beside it. */}
         <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           <Tier
+            id="assessment"
             name="Readiness Assessment"
             price={fmt.eur(PRICES.assessment)}
             local={localLine(PRICES.assessment)}
@@ -122,6 +123,7 @@ export function PricingPage() {
             features={INCLUDED}
           />
           <Tier
+            id="plus"
             name="Readiness Assessment Plus"
             price={fmt.eur(PRICES.plus)}
             local={localLine(PRICES.plus)}
@@ -235,6 +237,7 @@ export function PricingPage() {
 }
 
 function Tier({
+  id,
   name,
   price,
   local,
@@ -243,6 +246,7 @@ function Tier({
   features,
   featured = false,
 }: {
+  id: 'assessment' | 'plus'
   name: string
   price: string
   /** The local prices, as the brief lists them: "₦49,000 · KSh 4,200 · GH₵ 380". */
@@ -276,8 +280,12 @@ function Tier({
           ))}
         </ul>
         <div className="mt-auto pt-7">
-          <ButtonLink to="#waitlist" variant={featured ? 'primary' : 'secondary'}>
-            Join the waitlist
+          {/* From January, once the checkout is live, the buttons become "Start my assessment". */}
+          <ButtonLink
+            to={READY.checkout ? `/checkout?tier=${id}` : '#waitlist'}
+            variant={featured ? 'primary' : 'secondary'}
+          >
+            {READY.checkout ? 'Start my assessment' : 'Join the waitlist'}
           </ButtonLink>
         </div>
       </div>

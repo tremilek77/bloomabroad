@@ -1,0 +1,11 @@
+{
+  "_note": "Single source for prices and the checkout consent wording. The website (src/content/prices.ts, src/content/checkout.ts) and the create-checkout-session function both read this file, so a price can never differ between what the page shows and what Stripe charges. Source: brief Fix 8. Amounts are whole units of each currency (euro, naira, shillings, cedis).",
+  "foundingPlaces": 100,
+  "consentText": "Start my assessment now. I understand I lose my right to cancel once my outcome is issued.",
+  "prices": {
+    "assessment": { "eur": 30, "ngn": 49000, "kes": 4200, "ghs": 380 },
+    "plus": { "eur": 65, "ngn": 99000, "kes": 9000, "ghs": 800 },
+    "foundingAssessment": { "eur": 18, "ngn": 29000, "kes": 2500, "ghs": 230 },
+    "foundingPlus": { "eur": 39, "ngn": 59000, "kes": 5400, "ghs": 480 }
+  }
+}

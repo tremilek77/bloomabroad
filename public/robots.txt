@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin
 Disallow: /old
 Disallow: /confirm
+Disallow: /checkout
 Disallow: /review
 Disallow: /spa
 

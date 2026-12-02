@@ -35,6 +35,10 @@ const TermsPage = lazyPage(() => import('@/pages/Terms'), 'TermsPage')
 const ContactPage = lazyPage(() => import('@/pages/Contact'), 'ContactPage')
 const ComplaintsPage = lazyPage(() => import('@/pages/Complaints'), 'ComplaintsPage')
 const CookiesPage = lazyPage(() => import('@/pages/Cookies'), 'CookiesPage')
+const CheckoutPage = lazyPage(() => import('@/pages/Checkout'), 'CheckoutPage')
+const CheckoutSuccessPage = lazyPage(() => import('@/pages/Checkout'), 'CheckoutSuccessPage')
+const CheckoutDemoPage = lazyPage(() => import('@/pages/Checkout'), 'CheckoutDemoPage')
+const CheckoutDemoSuccessPage = lazyPage(() => import('@/pages/Checkout'), 'CheckoutDemoSuccessPage')
 const ConfirmParentPage = lazyPage(() => import('@/pages/ConfirmParent'), 'ConfirmParentPage')
 const NotFoundPage = lazyPage(() => import('@/pages/NotFound'), 'NotFoundPage')
 // Admin has the Supabase auth flow that visitors never need.
@@ -101,7 +105,11 @@ function App() {
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:slug" element={<GuidePage />} />
           <Route path="/review" element={<ReviewPage />} />
+          <Route path="/review/checkout" element={<CheckoutDemoPage />} />
+          <Route path="/review/checkout/success" element={<CheckoutDemoSuccessPage />} />
           <Route path="/review/:slug" element={<GuidePage review />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/verify" element={<VerifyPage />} />
           <Route path="/how-we-assess" element={<HowWeAssessPage />} />
