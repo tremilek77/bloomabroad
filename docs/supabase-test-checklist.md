@@ -173,8 +173,8 @@ Repeat section 5 with a new test student (`you+minor2@…`, parent email `you+pa
 
 - [ ] `/confirm` opens with the sign-up form already showing. Submitting it empty shows messages
       and saves nothing.
-- [ ] Fill in the guardian's name, email, country, tick the box, submit. It says "You're signed up".
-- [ ] A new row appears: role `Parent`, `supporting = My child`, `linked_student_id` set to the
+- [ ] Fill in the guardian's name and country, tick the box, submit (there is no email field: the guardian's address is the parent email the link was sent to). It says "You're signed up".
+- [ ] A new row appears: role `Parent`, email = the parent email, `supporting = My child`, `linked_student_id` set to the
       student's id, `guardian_choice = handle`.
 - [ ] The student's row now has `guardian_choice = handle` and `parent_confirmed_at` **still empty**.
 - [ ] The **guardian** gets "You're signed up to handle your child's assessment".

@@ -119,7 +119,6 @@ $$;
 create or replace function public.guardian_handle(
   p_token        uuid,
   p_name         text,
-  p_email        text,
   p_whatsapp     text,
   p_country      text,
   p_consent_text text
@@ -132,7 +131,7 @@ as $$
 declare
   s record;
 begin
-  select id, parent_confirmed_at, guardian_choice, study_level, intended_start
+  select id, parent_email, parent_confirmed_at, guardian_choice, study_level, intended_start
     into s
     from public.waitlist
    where parent_confirmation_token = p_token
@@ -147,8 +146,9 @@ begin
     return 'already';
   end if;
 
+  -- The guardian's email is the address the link was sent to, which we already hold.
   if coalesce(btrim(p_name), '') = ''
-     or coalesce(p_email, '') !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+     or coalesce(s.parent_email, '') = ''
      or coalesce(btrim(p_consent_text), '') = '' then
     return 'invalid_details';
   end if;
@@ -157,7 +157,7 @@ begin
     (name, email, role, whatsapp, country, supporting, study_level, intended_start,
      consent_text, consent_at, linked_student_id, guardian_choice, guardian_responded_at)
   values
-    (btrim(p_name), btrim(p_email), 'Parent', nullif(btrim(coalesce(p_whatsapp, '')), ''),
+    (btrim(p_name), btrim(s.parent_email), 'Parent', nullif(btrim(coalesce(p_whatsapp, '')), ''),
      nullif(btrim(coalesce(p_country, '')), ''), 'My child', s.study_level, s.intended_start,
      p_consent_text, now(), s.id, 'handle', now());
 
@@ -171,7 +171,7 @@ end;
 $$;
 
 revoke all on function public.guardian_lookup(uuid) from public;
-revoke all on function public.guardian_handle(uuid, text, text, text, text, text) from public;
+revoke all on function public.guardian_handle(uuid, text, text, text, text) from public;
 grant execute on function public.guardian_lookup(uuid) to anon, authenticated;
-grant execute on function public.guardian_handle(uuid, text, text, text, text, text) to anon, authenticated;
+grant execute on function public.guardian_handle(uuid, text, text, text, text) to anon, authenticated;
 -- confirm_parent keeps its existing grants.

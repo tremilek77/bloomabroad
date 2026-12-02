@@ -33,7 +33,6 @@ import { cn } from '@/lib/utils'
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Please enter your name'),
-  email: z.email('Enter a valid email address'),
   whatsapp: z
     .string()
     .trim()
@@ -221,7 +220,7 @@ function HandleForm({
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', email: '', whatsapp: '', country: '', countryOther: '', consent: false },
+    defaultValues: { name: '', whatsapp: '', country: '', countryOther: '', consent: false },
   })
   const country = watch('country')
   const [before, after = ''] = GUARDIAN_CONSENT_TEXT.split('Privacy Notice')
@@ -234,7 +233,6 @@ function HandleForm({
     }
     const r = await guardianHandle(token, {
       name: v.name,
-      email: v.email,
       whatsapp: v.whatsapp,
       country: v.country === OTHER_COUNTRY ? (v.countryOther ?? '') : v.country,
       consentText: GUARDIAN_CONSENT_TEXT,
@@ -252,7 +250,7 @@ function HandleForm({
     >
       <h2 className="text-lg font-bold text-heading">Your details</h2>
       <p className="text-sm leading-relaxed text-muted-foreground">
-        These are yours, not {firstName}'s. We'll use them to keep you updated and to take{' '}
+        These are yours, not {firstName}'s. We'll write to you at the address this email came to, and take{' '}
         {firstName} through the assessment with you.
       </p>
 
@@ -264,16 +262,6 @@ function HandleForm({
           aria-invalid={!!errors.name}
           className={inputCls(!!errors.name)}
           {...register('name')}
-        />
-      </Field>
-      <Field label="Your email" htmlFor="g-email" error={errors.email?.message}>
-        <input
-          id="g-email"
-          type="email"
-          autoComplete="email"
-          aria-invalid={!!errors.email}
-          className={inputCls(!!errors.email)}
-          {...register('email')}
         />
       </Field>
       <Field

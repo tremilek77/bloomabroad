@@ -222,7 +222,6 @@ export async function guardianLookup(token: string): Promise<GuardianLookup> {
 
 export type GuardianDetails = {
   name: string
-  email: string
   whatsapp: string
   country: string
   consentText: string
@@ -239,7 +238,6 @@ export async function guardianHandle(
   const { data, error } = await supabase.rpc('guardian_handle', {
     p_token: token,
     p_name: d.name,
-    p_email: d.email,
     p_whatsapp: d.whatsapp,
     p_country: d.country,
     p_consent_text: d.consentText,
