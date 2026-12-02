@@ -47,6 +47,8 @@ const LEARN_COLUMN: Column = {
     { label: 'What is enrolment readiness?', href: '/enrolment-readiness' },
     { label: 'Study in Ireland FAQs', href: '/study-in-ireland' },
     { label: 'Studying in Ireland from Nigeria', href: '/nigeria' },
+    { label: 'Studying in Ireland from Kenya', href: '/kenya' },
+    { label: 'Studying in Ireland from Ghana', href: '/ghana' },
     { label: 'Guides', href: '/guides', ready: hasGuides },
     { label: 'About', href: '/about', ready: READY.about },
   ],

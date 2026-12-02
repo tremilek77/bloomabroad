@@ -22,6 +22,8 @@ const PAGES = [
   { file: 'universities.html', route: '/universities', marketing: true },
   { file: 'checklist.html', route: '/checklist', marketing: true },
   { file: 'nigeria.html', route: '/nigeria', marketing: true },
+  { file: 'kenya.html', route: '/kenya', marketing: true },
+  { file: 'ghana.html', route: '/ghana', marketing: true },
   { file: 'pricing.html', route: '/pricing', marketing: true },
   { file: 'verify.html', route: '/verify', marketing: true },
   { file: 'how-we-assess.html', route: '/how-we-assess', marketing: true },

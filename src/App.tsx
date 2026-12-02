@@ -16,6 +16,8 @@ const StudentsPage = lazyPage(() => import('@/pages/Students'), 'StudentsPage')
 const UniversitiesPage = lazyPage(() => import('@/pages/Universities'), 'UniversitiesPage')
 const ChecklistPage = lazyPage(() => import('@/pages/Checklist'), 'ChecklistPage')
 const NigeriaPage = lazyPage(() => import('@/pages/Country'), 'NigeriaPage')
+const KenyaPage = lazyPage(() => import('@/pages/Country'), 'KenyaPage')
+const GhanaPage = lazyPage(() => import('@/pages/Country'), 'GhanaPage')
 const AboutPage = lazyPage(() => import('@/pages/About'), 'AboutPage')
 const GuidesPage = lazyPage(() => import('@/pages/Guides'), 'GuidesPage')
 const GuidePage = lazyPage(() => import('@/pages/Guide'), 'GuidePage')
@@ -94,6 +96,8 @@ function App() {
           <Route path="/checklist" element={<ChecklistPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/nigeria" element={<NigeriaPage />} />
+          <Route path="/kenya" element={<KenyaPage />} />
+          <Route path="/ghana" element={<GhanaPage />} />
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:slug" element={<GuidePage />} />
           <Route path="/review" element={<ReviewPage />} />

@@ -10,6 +10,8 @@ import { Reveal } from '@/components/saasta/Reveal'
 import { usePageMeta } from '@/lib/seo'
 import { breadcrumbNode, useSchema, webPageNode } from '@/lib/schema'
 import {
+  GHANA,
+  KENYA,
   NIGERIA,
   approx,
   countryDescription,
@@ -219,4 +221,12 @@ function CountryPage({ c }: { c: CountryConfig }) {
 
 export function NigeriaPage() {
   return <CountryPage c={NIGERIA} />
+}
+
+export function KenyaPage() {
+  return <CountryPage c={KENYA} />
+}
+
+export function GhanaPage() {
+  return <CountryPage c={GHANA} />
 }

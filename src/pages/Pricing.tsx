@@ -22,6 +22,7 @@ import {
   type Money,
 } from '@/content/prices'
 import { READY } from '@/content/site'
+import { COUNTRY_PAGES } from '@/content/countryPages'
 import { INCLUDED, PLUS_EXTRA } from '@/content/included'
 import { Banknote, Coins, Lock, RotateCcw, UsersRound } from 'lucide-react'
 
@@ -144,10 +145,16 @@ export function PricingPage() {
             </div>
           </div>
         </Reveal>
-        <p className="mt-6 text-center text-sm">
-          <Link to="/nigeria" className="font-semibold text-primary underline-offset-4 hover:underline">
-            Studying in Ireland from Nigeria? →
-          </Link>
+        <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          {COUNTRY_PAGES.map((c) => (
+            <Link
+              key={c.slug}
+              to={`/${c.slug}`}
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Studying in Ireland from {c.name}? →
+            </Link>
+          ))}
         </p>
       </Section>
 

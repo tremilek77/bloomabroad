@@ -115,6 +115,8 @@ const ROUTES = [
   { route: '/universities', file: 'universities.html', expect: 'Four steps. One clear answer.', settle: 2000 },
   { route: '/checklist', file: 'checklist.html', expect: 'Question 1 of 8', settle: 1500 },
   { route: '/nigeria', file: 'nigeria.html', expect: 'Planning for September 2027', settle: 1500 },
+  { route: '/kenya', file: 'kenya.html', expect: 'Planning for September 2027', settle: 1500 },
+  { route: '/ghana', file: 'ghana.html', expect: 'Planning for September 2027', settle: 1500 },
   { route: '/pricing', file: 'pricing.html', expect: 'Founding member offer', settle: 1500 },
   { route: '/verify', file: 'verify.html', expect: 'Our only websites', settle: 1500 },
   { route: '/study-in-ireland', file: 'study-in-ireland.html', expect: 'How do I know if I am eligible', settle: 1500 },
