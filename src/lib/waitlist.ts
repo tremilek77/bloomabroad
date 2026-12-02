@@ -37,6 +37,10 @@ export type WaitlistEntry = {
   consentAt: string
   /** Under-18 students: when their parent/guardian confirmed, if they have. */
   parentConfirmedAt: string | null
+  /** Under-18 students: 'approve' (we may contact them) or 'handle' (the guardian signed up). */
+  guardianChoice: 'approve' | 'handle' | null
+  /** A guardian's own row: the id of the under-18 student they signed up for. */
+  linkedStudentId: string | null
   /** Where the contact came from, e.g. ["checklist"]. Empty for plain waitlist sign-ups. */
   tags: string[]
   /** Answers to the free checklist, when that is how they joined. */
@@ -47,7 +51,14 @@ export type WaitlistEntry = {
 /** What the form hands over. IDs and timestamps are added by the store. */
 export type NewEntry = Omit<
   WaitlistEntry,
-  'id' | 'createdAt' | 'consentAt' | 'parentConfirmedAt' | 'tags' | 'checklistAnswers'
+  | 'id'
+  | 'createdAt'
+  | 'consentAt'
+  | 'parentConfirmedAt'
+  | 'guardianChoice'
+  | 'linkedStudentId'
+  | 'tags'
+  | 'checklistAnswers'
 > & {
   /** The exact consent wording the person ticked. Saved with the entry. */
   consentText: string
@@ -87,6 +98,8 @@ function addLocalEntry(data: NewEntry): void {
         : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
     consentAt: now,
     parentConfirmedAt: null,
+    guardianChoice: null,
+    linkedStudentId: null,
     createdAt: now,
   }
   const all = getLocalEntries()
@@ -146,7 +159,7 @@ export async function fetchEntries(): Promise<WaitlistEntry[]> {
     const { data, error } = await supabase
       .from(WAITLIST_TABLE)
       .select(
-        'id, name, email, role, org, job_title, whatsapp, country, supporting, study_level, intended_start, age_band, parent_email, consent_at, parent_confirmed_at, tags, checklist_answers, created_at',
+        'id, name, email, role, org, job_title, whatsapp, country, supporting, study_level, intended_start, age_band, parent_email, consent_at, parent_confirmed_at, guardian_choice, linked_student_id, tags, checklist_answers, created_at',
       )
       .order('created_at', { ascending: false })
     if (error) throw new Error(error.message)
@@ -166,6 +179,8 @@ export async function fetchEntries(): Promise<WaitlistEntry[]> {
       parentEmail: r.parent_email ?? '',
       consentAt: r.consent_at ?? '',
       parentConfirmedAt: r.parent_confirmed_at ?? null,
+      guardianChoice: r.guardian_choice === 'approve' || r.guardian_choice === 'handle' ? r.guardian_choice : null,
+      linkedStudentId: r.linked_student_id ? String(r.linked_student_id) : null,
       tags: Array.isArray(r.tags) ? (r.tags as string[]) : [],
       checklistAnswers: (r.checklist_answers as Record<string, string> | null) ?? null,
       createdAt: r.created_at ?? new Date().toISOString(),
@@ -174,17 +189,63 @@ export async function fetchEntries(): Promise<WaitlistEntry[]> {
   return getLocalEntries()
 }
 
-/** Result of a parent clicking the link in their confirmation email. */
+/** Result of a guardian approving, from the link in their email. */
 export type ParentConfirmation = 'confirmed' | 'already' | 'invalid' | 'error'
 
+/** A malformed token (not a UUID) is just an invalid link. */
+const isBadToken = (message: string) => /uuid/i.test(message)
+
+/** Option 1: the guardian approves BloomAbroad contacting their child. */
 export async function confirmParent(token: string): Promise<ParentConfirmation> {
   if (!supabase) return 'error'
   const { data, error } = await supabase.rpc('confirm_parent', { p_token: token })
-  if (error) {
-    // A malformed token (not a UUID) is just an invalid link.
-    return /uuid/i.test(error.message) ? 'invalid' : 'error'
-  }
+  if (error) return isBadToken(error.message) ? 'invalid' : 'error'
   return data === 'confirmed' || data === 'already' ? data : 'invalid'
+}
+
+/** What the guardian page learns from the link. Only the student's first name is shared. */
+export type GuardianLookup =
+  | { status: 'pending'; firstName: string }
+  | { status: 'approved' | 'handled'; firstName: string }
+  | { status: 'invalid' | 'error' }
+
+export async function guardianLookup(token: string): Promise<GuardianLookup> {
+  if (!supabase) return { status: 'error' }
+  const { data, error } = await supabase.rpc('guardian_lookup', { p_token: token })
+  if (error) return { status: isBadToken(error.message) ? 'invalid' : 'error' }
+  const r = data as { status?: string; first_name?: string } | null
+  if (r?.status === 'pending' || r?.status === 'approved' || r?.status === 'handled') {
+    return { status: r.status, firstName: r.first_name ?? '' }
+  }
+  return { status: 'invalid' }
+}
+
+export type GuardianDetails = {
+  name: string
+  email: string
+  whatsapp: string
+  country: string
+  consentText: string
+}
+
+/** Option 2: the guardian signs up and handles the assessment for their child or ward. */
+export type GuardianHandling = 'handled' | 'already' | 'invalid' | 'invalid_details' | 'error'
+
+export async function guardianHandle(
+  token: string,
+  d: GuardianDetails,
+): Promise<GuardianHandling> {
+  if (!supabase) return 'error'
+  const { data, error } = await supabase.rpc('guardian_handle', {
+    p_token: token,
+    p_name: d.name,
+    p_email: d.email,
+    p_whatsapp: d.whatsapp,
+    p_country: d.country,
+    p_consent_text: d.consentText,
+  })
+  if (error) return isBadToken(error.message) ? 'invalid' : 'error'
+  return data === 'handled' || data === 'already' || data === 'invalid_details' ? data : 'invalid'
 }
 
 /* -------------------------------- CSV --------------------------------- */
@@ -232,7 +293,11 @@ export function toCsv(entries: WaitlistEntry[]): string {
       e.intendedStart,
       e.ageBand,
       e.parentEmail,
-      e.ageBand === 'Under 18' ? when(e.parentConfirmedAt) || 'Pending' : '',
+      e.ageBand === 'Under 18'
+        ? e.guardianChoice === 'handle'
+          ? 'Guardian is handling it'
+          : when(e.parentConfirmedAt) || 'Pending'
+        : '',
       e.tags.join(' '),
       when(e.consentAt),
       when(e.createdAt),

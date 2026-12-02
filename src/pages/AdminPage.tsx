@@ -504,11 +504,14 @@ function details(e: WaitlistEntry): string[] {
   if (e.ageBand) lines.push(`Age ${e.ageBand}`)
   if (e.ageBand === 'Under 18') {
     lines.push(
-      e.parentConfirmedAt
-        ? `Parent confirmed (${e.parentEmail})`
-        : `Parent NOT yet confirmed (${e.parentEmail})`,
+      e.guardianChoice === 'handle'
+        ? `Guardian is handling the assessment (${e.parentEmail}). Do not contact the student`
+        : e.parentConfirmedAt
+          ? `Parent approved contact (${e.parentEmail})`
+          : `Parent NOT yet responded (${e.parentEmail})`,
     )
   }
+  if (e.linkedStudentId) lines.push('Signed up as guardian of an under-18 student')
   if (e.whatsapp) lines.push(`WhatsApp ${e.whatsapp}`)
   if (e.tags.includes('checklist')) lines.push('Joined via the free checklist')
   return lines

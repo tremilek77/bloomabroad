@@ -7,16 +7,20 @@
 //        - Student (18+)      → "you're on the waitlist"
 //        - Parent / sponsor   → "you're on the waitlist"
 //        - Student UNDER 18   → NOTHING to the student. Their parent/guardian gets
-//                               a confirmation request instead.
+//                               an email with two options: approve contact with the
+//                               student, or sign up and handle the assessment themselves.
+//        - Guardian who chose to handle it → their own sign-up (role Parent, with
+//                               linked_student_id) gets a dedicated email.
 //        - Joined via the free checklist (tag "checklist") → their personal
 //                               Ireland Readiness Checklist instead of the
 //                               generic welcome. The items are recomputed HERE
 //                               from the saved answers, never taken from the
 //                               row, so nobody can get their own text emailed
 //                               from our domain.
-// When a parent confirms (UPDATE: parent_confirmed_at goes from empty to set),
+// When a guardian approves (UPDATE: parent_confirmed_at goes from empty to set),
 // the under-18 student gets their normal email (the checklist, if that is how
-// they joined).
+// they joined). When a guardian chooses to handle it, the student gets nothing.
+// The team is alerted to either response.
 //
 // All via Resend, server-side, so the API key stays secret. Triggered by a
 // Database Webhook on public.waitlist for BOTH Insert and Update events
@@ -55,6 +59,8 @@ interface WaitlistRecord {
   parent_email: string | null
   parent_confirmation_token: string | null
   parent_confirmed_at: string | null
+  guardian_choice: 'approve' | 'handle' | null
+  linked_student_id: string | null
   tags: string[] | null
   checklist_answers: Record<string, string> | null
   created_at: string
@@ -140,6 +146,7 @@ function adminHtml(rec: WaitlistRecord) {
     ['Intended start', rec.intended_start],
     ['Age', rec.age_band],
     ['Parent email', rec.parent_email],
+    ['Guardian', rec.linked_student_id ? 'Signed up as the guardian of an under-18 student and will handle the assessment' : null],
     ['Submitted', when],
   ]
   const html = rows
@@ -154,7 +161,7 @@ function adminHtml(rec: WaitlistRecord) {
   return SHELL(`
     <p style="margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a3e635">New waitlist signup</p>
     <h1 style="margin:0 0 20px;font-size:22px;color:#fff">${esc(rec.name)} joined the waitlist</h1>
-    ${underAge ? '<p style="margin:0 0 16px;padding:10px 12px;border-radius:8px;background:#2a2f2a;font-size:13px;color:#e9efe9">Under 18: we have emailed their parent or guardian for confirmation. The student gets no email until the parent confirms.</p>' : ''}
+    ${underAge ? '<p style="margin:0 0 16px;padding:10px 12px;border-radius:8px;background:#2a2f2a;font-size:13px;color:#e9efe9">Under 18: we have emailed their parent or guardian with two options (approve contact, or sign up and handle it). The student gets no email unless the guardian approves.</p>' : ''}
     <table style="width:100%;border-collapse:collapse;font-size:14px">${html}</table>`)
 }
 
@@ -280,30 +287,41 @@ function studentHtml(rec: WaitlistRecord) {
 
 /** Sent to the parent/guardian of an under-18 sign-up. NOTE: the wording of
  *  this email was drafted for the developer handover (the brief specifies the
- *  flow but not the copy) — have Remi approve it before it goes live. */
+ *  flow but not the copy) — have Remi approve it before it goes live.
+ *
+ *  Two options, each a link to the same page (/confirm). The page records nothing
+ *  until the guardian clicks a button on it, so an email scanner opening the links
+ *  can't make a choice for them. */
 function parentConfirmHtml(rec: WaitlistRecord, link: string) {
   const student = firstName(rec)
+  const button = (href: string, label: string, solid: boolean) => `
+        <td style="${solid ? 'background-color:#085041;' : 'border:2px solid #085041;'}border-radius:999px;">
+          <a href="${esc(href)}" style="display:inline-block;padding:${solid ? '13px 26px' : '11px 24px'};font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;color:${solid ? '#FFFFFF' : '#085041'};text-decoration:none;">${label}</a>
+        </td>`
   return MAIL_SHELL(
-    `${student} has joined the BloomAbroad waitlist and needs your OK.`,
+    `${student} has joined the BloomAbroad waitlist. Choose how you would like to take part.`,
     `
     <tr><td style="padding:16px 36px 0 36px;">
-      <p style="margin:0 0 6px 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#1D9E75;font-weight:bold;">Parent or guardian confirmation</p>
-      <h1 style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:24px;line-height:1.3;color:#12261F;font-weight:bold;">Please confirm ${student}'s place on the waitlist</h1>
+      <p style="margin:0 0 6px 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#1D9E75;font-weight:bold;">Parent or guardian</p>
+      <h1 style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:24px;line-height:1.3;color:#12261F;font-weight:bold;">${student} has joined the BloomAbroad waitlist</h1>
     </td></tr>
     <tr><td style="padding:22px 36px 0 36px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#3C4B45;">
       ${P('Hello,', 16)}
-      ${P(`${student} has joined the BloomAbroad waitlist and gave us your email address as their parent or guardian. Because they're under 18, we need your OK before we send them anything.`, 16)}
+      ${P(`${student} is under 18 and gave us your email address as their parent or guardian. We won't send them anything until you choose one of two options.`, 16)}
       ${P("BloomAbroad is an independent readiness check for students planning to study in Ireland. It shows a student where they stand before they apply. We're not an agent, we take no commission, and we never sell personal information.", 22)}
     </td></tr>
-    <tr><td style="padding:0 36px;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-        <td style="background-color:#085041;border-radius:999px;">
-          <a href="${esc(link)}" style="display:inline-block;padding:13px 26px;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none;">Yes, that's fine — confirm</a>
-        </td>
-      </tr></table>
+    <tr><td style="padding:0 36px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#3C4B45;">
+      ${H2(`Option 1: approve us contacting ${student}`)}
+      ${P(`We'll email ${student} about the waitlist and let them know when we launch in early 2027.`, 14)}
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${button(`${link}&choice=approve`, `Approve contact with ${student}`, true)}</tr></table>
     </td></tr>
-    <tr><td style="padding:22px 36px 0 36px;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#3C4B45;">
-      ${P(`If you don't recognise this, or you'd rather ${student} wasn't on the waitlist, just ignore this email and we won't contact them. To have their details removed, email <a href="mailto:privacy@bloomabroad.ie" style="color:#0F6E56;">privacy@bloomabroad.ie</a>.`, 26)}
+    <tr><td style="padding:26px 36px 0 36px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#3C4B45;">
+      ${H2('Option 2: sign up and handle the assessment yourself')}
+      ${P(`You join the waitlist as ${student}'s parent or guardian and take them through the enrolment readiness assessment. We won't contact ${student}.`, 14)}
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${button(`${link}&choice=handle`, 'Sign up and handle it myself', false)}</tr></table>
+    </td></tr>
+    <tr><td style="padding:26px 36px 0 36px;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#3C4B45;">
+      ${P(`Both links open a page where you confirm your choice. If you don't recognise this, or you'd rather ${student} wasn't on the waitlist, ignore this email and we won't contact them. To have their details removed, email <a href="mailto:privacy@bloomabroad.ie" style="color:#0F6E56;">privacy@bloomabroad.ie</a>.`, 26)}
     </td></tr>
     <tr><td style="padding:0 36px 30px 36px;border-top:1px solid #E3EAE7;">
       <p style="margin:22px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#3C4B45;">Kind regards,</p>
@@ -311,6 +329,41 @@ function parentConfirmHtml(rec: WaitlistRecord, link: string) {
       <p style="margin:10px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:14px;"><a href="https://bloomabroad.ie" style="color:#0F6E56;text-decoration:none;">bloomabroad.ie</a></p>
     </td></tr>`,
     'You received this because someone entered your email address as their parent or guardian on the BloomAbroad waitlist. Questions? Email <a href="mailto:privacy@bloomabroad.ie" style="color:#0F6E56;">privacy@bloomabroad.ie</a>.',
+  )
+}
+
+/** Sent to a guardian who signed up to handle their child's assessment. Same
+ *  caveat as above: drafted for handover, Remi to approve the wording. */
+function guardianHandledHtml(rec: WaitlistRecord) {
+  const first = firstName(rec)
+  return MAIL_SHELL(
+    "You're signed up to handle your child's assessment.",
+    `
+    <tr><td style="padding:16px 36px 0 36px;">
+      <p style="margin:0 0 6px 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#1D9E75;font-weight:bold;">You're on the list</p>
+      <h1 style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:24px;line-height:1.3;color:#12261F;font-weight:bold;">You're signed up to the BloomAbroad waitlist</h1>
+    </td></tr>
+    <tr><td style="padding:22px 36px 0 36px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#3C4B45;">
+      ${P(`Hi ${first},`, 16)}
+      ${P("Thank you for signing up as your child's parent or guardian. You'll handle their enrolment readiness assessment, and we won't contact them.", 16)}
+    </td></tr>
+    <tr><td style="padding:4px 36px 0 36px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E1F5EE;border-radius:10px;"><tr>
+        <td style="padding:18px 20px;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.65;color:#0F4A3A;">
+          <strong style="color:#085041;">What the assessment looks at</strong><br />
+          Your child's <strong>application readiness</strong> (are they positioned to get an offer?) and <strong>immigration readiness</strong> (are they positioned to meet immigration requirements?). Together that's their <strong>enrolment readiness</strong>. An experienced consultant reviews every result.
+        </td>
+      </tr></table>
+    </td></tr>
+    <tr><td style="padding:20px 36px 0 36px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#3C4B45;">
+      ${P("We're in development now, starting with Ireland. You'll hear from us first when we open, and we'll write to you, not to your child.", 16)}
+      ${P("If you'd rather your child heard from us directly, reply to this email and we'll sort it out.", 26)}
+    </td></tr>
+    <tr><td style="padding:0 36px 30px 36px;border-top:1px solid #E3EAE7;">
+      <p style="margin:22px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:15px;color:#3C4B45;">Talk soon,</p>
+      <p style="margin:10px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#12261F;"><strong>The BloomAbroad Team</strong></p>
+      <p style="margin:10px 0 0 0;font-family:Helvetica,Arial,sans-serif;font-size:14px;"><a href="https://bloomabroad.ie" style="color:#0F6E56;text-decoration:none;">bloomabroad.ie</a></p>
+    </td></tr>`,
   )
 }
 
@@ -400,12 +453,34 @@ Deno.serve(async (req) => {
     return new Response('Missing RESEND_API_KEY or NOTIFY_TO', { status: 500 })
   }
 
-  // 3a. UPDATE: only act when a parent has just confirmed an under-18 sign-up.
-  //     The student now gets the normal waitlist email.
+  // 3a. UPDATE: only act when a guardian has just answered for an under-18 sign-up.
+  //     Approved  -> the student now gets the normal waitlist email.
+  //     Handle it -> the student is never emailed; the guardian's own sign-up row
+  //                  (an INSERT) sends their email. The team is told either way.
   if (payload.type === 'UPDATE') {
+    const justAnswered = Boolean(rec.guardian_choice) && !payload.old_record?.guardian_choice
     const justConfirmed =
       Boolean(rec.parent_confirmed_at) && !payload.old_record?.parent_confirmed_at
-    if (justConfirmed && SEND_CONFIRMATION) {
+    if (justAnswered || justConfirmed) {
+      const handles = rec.guardian_choice === 'handle'
+      try {
+        await sendEmail({
+          to: NOTIFY_TO,
+          subject: handles
+            ? `Guardian of ${rec.name} will handle the assessment`
+            : `Guardian approved contact with ${rec.name}`,
+          html: SHELL(`
+            <p style="margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a3e635">Guardian response</p>
+            <h1 style="margin:0 0 16px;font-size:22px;color:#fff">${esc(rec.name)} (under 18)</h1>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#e9efe9">${handles
+              ? "The guardian chose to sign up and handle the assessment. Do not contact the student. The guardian's own sign-up arrives as a separate Parent entry."
+              : 'The guardian approved. The student is being sent their welcome email.'}</p>`),
+        })
+      } catch (e) {
+        console.error('Guardian-response alert failed (non-fatal):', e)
+      }
+    }
+    if (justConfirmed && rec.guardian_choice !== 'handle' && SEND_CONFIRMATION) {
       try {
         await sendEmail({ to: rec.email, ...welcomeFor(rec) })
       } catch (e) {
@@ -447,6 +522,12 @@ Deno.serve(async (req) => {
             html: parentConfirmHtml(rec, link),
           })
         }
+      } else if (rec.role === 'Parent' && rec.guardian_choice === 'handle') {
+        await sendEmail({
+          to: rec.email,
+          subject: "You're signed up to handle your child's assessment",
+          html: guardianHandledHtml(rec),
+        })
       } else if (rec.role === 'University') {
         await sendEmail({
           to: rec.email,
