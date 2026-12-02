@@ -115,6 +115,8 @@ const ROUTES = [
   { route: '/universities', file: 'universities.html', expect: 'Four steps. One clear answer.', settle: 2000 },
   { route: '/checklist', file: 'checklist.html', expect: 'Question 1 of 8', settle: 1500 },
   { route: '/nigeria', file: 'nigeria.html', expect: 'Planning for September 2027', settle: 1500 },
+  { route: '/kenya', file: 'kenya.html', expect: 'Planning for September 2027', settle: 1500 },
+  { route: '/ghana', file: 'ghana.html', expect: 'Planning for September 2027', settle: 1500 },
   { route: '/pricing', file: 'pricing.html', expect: 'Founding member offer', settle: 1500 },
   { route: '/verify', file: 'verify.html', expect: 'Our only websites', settle: 1500 },
   { route: '/study-in-ireland', file: 'study-in-ireland.html', expect: 'How do I know if I am eligible', settle: 1500 },
@@ -178,6 +180,13 @@ async function renderRoute(browser, baseUrl, { route, expect, settle }) {
 }
 
 async function main() {
+  // Keep an untouched copy of the app shell as spa.html BEFORE index.html is replaced by the
+  // prerendered homepage. vercel.json sends every address that has no file of its own
+  // (/confirm, /admin, /review, unknown pages) to it. Pointing that fallback at /index.html
+  // does not work with cleanUrls (Vercel redirects /index.html to /, so the rewrite 404s),
+  // and the shell also stops those pages inheriting the homepage's title and metadata.
+  await writeFile(path.join(distDir, 'spa.html'), await readFile(path.join(distDir, 'index.html')))
+
   const server = createServer((req, res) => {
     serveStatic(req, res).catch((err) => {
       res.writeHead(500)

@@ -27,6 +27,19 @@ Also in the SQL Editor, **after the first one and before the site deploys**:
 `supabase/migrations/20261119000000_checklist.sql`. It adds a `tags` column and the checklist
 answers. It is additive, so the current live site keeps working either way.
 
+### 1c. Run the third migration (guardian flow for under-18s)
+
+Also in the SQL Editor, **after the first two and before the site deploys**:
+`supabase/migrations/20261201000000_guardian_flow.sql`. It is additive. It adds the guardian's
+choice columns and the functions `guardian_lookup` and `guardian_handle`, and updates
+`confirm_parent`. Links in parent emails that were already sent keep working.
+
+How the flow works: when a student under 18 joins, their parent or guardian gets one email with
+two options. **Approve** lets us email the student (the old behaviour). **Sign up and handle it
+yourself** makes the guardian join as a Parent and take their child through the assessment; the
+student is never emailed. Both open `/confirm`, and nothing is recorded until the guardian clicks
+a button there. The team is alerted to either response.
+
 ### 2. Deploy the updated Edge Function
 
 ```bash

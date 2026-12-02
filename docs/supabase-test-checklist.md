@@ -53,7 +53,7 @@ order by 1;
 
 ```sql
 select tgname from pg_trigger where tgname = 'waitlist_reset_confirmation';
-select proname from pg_proc where proname in ('confirm_parent','waitlist_reset_confirmation');
+select proname from pg_proc where proname in ('confirm_parent','waitlist_reset_confirmation','guardian_lookup','guardian_handle');
 select count(*) from public.consent_log;
 ```
 
@@ -147,22 +147,41 @@ Open `/students`. Role **Student**, age band **Under 18**, parent email `you+par
 - [ ] Row has `age_band = Under 18`, `parent_email` set, `parent_confirmed_at` **empty**, and a
       `parent_confirmation_token`.
 - [ ] Team inbox gets the notification, with the blue note "Under 18: we have emailed their parent".
-- [ ] The **parent** inbox gets "Please confirm TEST's place on the BloomAbroad waitlist".
+- [ ] The **parent** inbox gets "Please confirm TEST's place on the BloomAbroad waitlist", with
+      **two** buttons: "Approve contact with TEST" and "Sign up and handle it myself".
 - [ ] The **student** inbox (`you+minor@…`) gets **nothing**. Wait 5 minutes and check spam too.
 - [ ] The confirmation link in the parent's email points at your `SITE_URL`
       (`…/confirm?token=…`).
 
-Now click the link in the parent's email.
+Now click the first button ("Approve contact") in the parent's email.
 
-- [ ] The `/confirm` page loads and shows a confirm button (it must not confirm on page load).
-- [ ] Click the button. It shows a "confirmed" message.
-- [ ] In Supabase, `parent_confirmed_at` is now set on that row.
+- [ ] The `/confirm` page loads and shows both options (it must not record anything on page load).
+- [ ] Click **Approve**. It shows an "approved" message.
+- [ ] In Supabase, `parent_confirmed_at` is now set and `guardian_choice` is `approve`.
+- [ ] The team inbox gets "Guardian approved contact with TEST".
 - [ ] The **student** inbox now gets its normal email (the waitlist email, or the checklist if
       the sign-up came from the checklist).
 - [ ] Click the button again, or reload the link. It says already confirmed, and **no second
       email** is sent to the student.
 - [ ] Open `…/confirm?token=00000000-0000-0000-0000-000000000000`. It shows an "invalid link"
       message and does not crash.
+
+### 5b. Guardian chooses "handle it myself"
+
+Repeat section 5 with a new test student (`you+minor2@…`, parent email `you+parent2@…`), but click
+**Sign up and handle it myself** in the parent's email.
+
+- [ ] `/confirm` opens with the sign-up form already showing. Submitting it empty shows messages
+      and saves nothing.
+- [ ] Fill in the guardian's name and country, tick the box, submit (there is no email field: the guardian's address is the parent email the link was sent to). It says "You're signed up".
+- [ ] A new row appears: role `Parent`, email = the parent email, `supporting = My child`, `linked_student_id` set to the
+      student's id, `guardian_choice = handle`.
+- [ ] The student's row now has `guardian_choice = handle` and `parent_confirmed_at` **still empty**.
+- [ ] The **guardian** gets "You're signed up to handle your child's assessment".
+- [ ] The team gets "Guardian of TEST will handle the assessment" and a normal Parent sign-up alert.
+- [ ] The **student** inbox gets **nothing**, even after waiting and checking spam.
+- [ ] Reload the link or click the first button. It says already answered, and no second
+      Parent row is created.
 
 ## 6. Security checks (anonymous requests)
 

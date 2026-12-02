@@ -30,6 +30,15 @@ export function ReviewPage() {
             its source file. Send comments or approval to the developer.
           </span>
         </p>
+        <p className="mt-6 rounded-2xl border border-border bg-card p-5 text-base text-foreground">
+          <Link to="/review/checkout" className="font-bold text-primary underline-offset-4 hover:underline">
+            Checkout demo →
+          </Link>{' '}
+          <span className="text-muted-foreground">
+            The payment flow as buyers will see it, with no payment taken. Switched off on the
+            live site until Stripe is connected.
+          </span>
+        </p>
         {DRAFT_GUIDES.length === 0 ? (
           <p className="mt-8 text-base text-muted-foreground">There are no drafts waiting for review.</p>
         ) : (

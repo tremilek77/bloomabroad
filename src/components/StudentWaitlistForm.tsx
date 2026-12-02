@@ -186,8 +186,7 @@ export function StudentWaitlistForm({
           </p>
           {submitted.role === 'Student' && submitted.ageBand === 'Under 18' && (
             <p className="text-sm text-muted-foreground">
-              We've emailed your parent or guardian to confirm. We'll only contact you once they
-              have.
+              We've emailed your parent or guardian. We'll only contact you if they say yes.
             </p>
           )}
         </Success>
@@ -347,7 +346,7 @@ export function StudentWaitlistForm({
             <Field
               label="Parent or guardian email"
               htmlFor="parentEmail"
-              hint="We'll check with them before sending you anything."
+              hint="We'll ask them before sending you anything. They can approve, or sign up and handle it themselves."
               error={errors.parentEmail?.message}
             >
               <input
@@ -364,7 +363,7 @@ export function StudentWaitlistForm({
           <ConsentBox error={errors.consent?.message} inputProps={register('consent')} />
 
           <SubmitButton busy={isSubmitting}>Join the waitlist</SubmitButton>
-          <FormError message={submitError} />
+          <FormError message={submitError} />
         </form>
       )}
     </WaitlistFrame>

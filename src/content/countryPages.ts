@@ -4,8 +4,10 @@ import { LOCAL_PRICES_CONFIRMED, type CurrencyId } from './prices'
  * Country pages (brief, Fix 14): one template, one entry per country. All pages
  * live on bloomabroad.ie, there are no separate country websites.
  *
- * Nigeria is built. Kenya (Q2-Q3 2027) and Ghana (once partnerships begin) are
- * added here as new entries, with their own local guides, when they are due.
+ * Nigeria, Kenya and Ghana use the same template with their own local prices (brief,
+ * Fix 14: "Kenya and Ghana pages use the same template with local prices and guides").
+ * The brief's timing was Kenya in Q2 to Q3 2027 and Ghana once partnerships begin;
+ * they are published now at the client's request.
  */
 export type CountryConfig = {
   slug: string
@@ -28,6 +30,31 @@ export const NIGERIA: CountryConfig = {
   founderLine:
     'BloomAbroad was founded by Remi Kolawole, from Nigeria and living in Ireland for over two decades, who has spent more than ten years supporting students applying to study in Ireland.',
 }
+
+/** The founder line the brief uses on the homepage and /students, true for every country. */
+const FOUNDER_LINE =
+  'BloomAbroad was founded by Remi Kolawole, who has spent more than ten years supporting students applying to study in Ireland.'
+
+export const KENYA: CountryConfig = {
+  slug: 'kenya',
+  name: 'Kenya',
+  demonym: 'Kenyan',
+  currency: 'kes',
+  currencyName: 'shillings',
+  founderLine: FOUNDER_LINE,
+}
+
+export const GHANA: CountryConfig = {
+  slug: 'ghana',
+  name: 'Ghana',
+  demonym: 'Ghanaian',
+  currency: 'ghs',
+  currencyName: 'cedis',
+  founderLine: FOUNDER_LINE,
+}
+
+/** Every country page, for links and lists. */
+export const COUNTRY_PAGES: CountryConfig[] = [NIGERIA, KENYA, GHANA]
 
 /** Until Stripe is confirmed to charge in the local currency, say so (brief, Fix 14). */
 export const approx = LOCAL_PRICES_CONFIRMED ? '' : 'approximately '

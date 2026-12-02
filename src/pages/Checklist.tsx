@@ -424,8 +424,8 @@ function Results({ result }: { result: Result }) {
 
       {result.under18 ? (
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          We've emailed your parent or guardian to confirm. We'll email you a copy of this
-          checklist once they have.
+          We've emailed your parent or guardian. If they approve, we'll email you a copy of this
+          checklist.
         </p>
       ) : (
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

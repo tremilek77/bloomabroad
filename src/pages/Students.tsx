@@ -16,6 +16,7 @@ import { faqNode, useSchema, webPageNode } from '@/lib/schema'
 import { ANSWER_STUDENTS, PARENT_FAQS, STUDENT_FAQS } from '@/content/faqs'
 import { FOUNDER, READY } from '@/content/site'
 import { OUTCOMES } from '@/content/outcomes'
+import { COUNTRY_PAGES } from '@/content/countryPages'
 import { STUDENT_STEPS } from '@/content/steps'
 import { INCLUDED } from '@/content/included'
 
@@ -212,10 +213,16 @@ export function StudentsPage() {
             </Link>
           )}
         </p>
-        <p className="mt-4 text-sm">
-          <Link to="/nigeria" className="font-semibold text-primary underline-offset-4 hover:underline">
-            Studying in Ireland from Nigeria? →
-          </Link>
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {COUNTRY_PAGES.map((c) => (
+            <Link
+              key={c.slug}
+              to={`/${c.slug}`}
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Studying in Ireland from {c.name}? →
+            </Link>
+          ))}
         </p>
       </Section>
 

@@ -15,6 +15,8 @@ BloomAbroad does not make admission, visa or immigration decisions, and no outco
 - [About BloomAbroad](https://bloomabroad.vercel.app/about): the founder, Remi Kolawole, and the Methodology Adviser, Dr Olaniyi Kolawole
 - [How we assess](https://bloomabroad.vercel.app/how-we-assess): what the assessment is based on, how it works, the three outcomes, and what BloomAbroad is not
 - [What is enrolment readiness?](https://bloomabroad.vercel.app/enrolment-readiness): how well positioned an applicant is to secure a place, satisfy visa requirements, and complete their course, and its two components
+- [Studying in Ireland from Kenya](https://bloomabroad.vercel.app/kenya): readiness check for Kenyan students, with prices in shillings
+- [Studying in Ireland from Ghana](https://bloomabroad.vercel.app/ghana): readiness check for Ghanaian students, with prices in cedis
 - [Studying in Ireland from Nigeria](https://bloomabroad.vercel.app/nigeria): readiness check for Nigerian students, with prices in naira
 - [Pricing](https://bloomabroad.vercel.app/pricing): Readiness Assessment €30, Plus €65, founding prices, local prices in naira, shillings and cedis
 - [Free Ireland Readiness Checklist](https://bloomabroad.vercel.app/checklist): a free 2-minute quiz that returns a personal list of what to prepare. It is not an assessment

@@ -15,6 +15,12 @@ export const READY = {
   checklist: true, // Gate B item 5: the free Ireland Readiness Checklist
   sample: false, // Gate C: watermarked sample outcome report
   video: false, // Gate C: 60-second walkthrough
+  // The Stripe checkout at /checkout. Keep false until ALL of docs/stripe-setup.md is done:
+  // keys set, webhook live, a test payment succeeded, Terms reviewed by the solicitor, Stripe
+  // cookies listed in the Cookie Notice. While false, /checkout shows "bookings open January
+  // 2027" and /pricing keeps its waitlist buttons. The unlisted demo at /review/checkout
+  // works either way.
+  checkout: false,
 } as const
 
 /** Founder name and title, used in copy, schema and emails. */

@@ -7,17 +7,22 @@
  * If Stripe cannot charge in NGN, KES or GHS, show local prices as
  * "approximate" and charge in euro (brief, question 6).
  */
+import checkout from '../../supabase/functions/_shared/checkout.json'
+
 export type Money = { eur: number; ngn: number; kes: number; ghs: number }
 
-export const PRICES = {
-  assessment: { eur: 30, ngn: 49000, kes: 4200, ghs: 380 },
-  plus: { eur: 65, ngn: 99000, kes: 9000, ghs: 800 },
-  foundingAssessment: { eur: 18, ngn: 29000, kes: 2500, ghs: 230 },
-  foundingPlus: { eur: 39, ngn: 59000, kes: 5400, ghs: 480 },
-} as const satisfies Record<string, Money>
+/**
+ * The amounts live in supabase/functions/_shared/checkout.json, the same file the
+ * create-checkout-session function charges from, so what this site shows and what Stripe
+ * takes can never differ. Edit prices THERE.
+ */
+export const PRICES: Record<
+  'assessment' | 'plus' | 'foundingAssessment' | 'foundingPlus',
+  Money
+> = checkout.prices
 
-/** How many people get the founding price (a discount code with 100 uses). */
-export const FOUNDING_PLACES = 100
+/** How many people get the founding price (a code with 100 uses). */
+export const FOUNDING_PLACES: number = checkout.foundingPlaces
 
 const nf = (n: number) => n.toLocaleString('en-US')
 
