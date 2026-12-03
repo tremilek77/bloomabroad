@@ -129,15 +129,25 @@ export function ConfirmParentPage() {
                 body={`You join the waitlist as ${firstName}'s parent or guardian and take them through the enrolment readiness assessment. We won't contact ${firstName}.`}
                 active={mode === 'handle'}
               >
-                {mode === 'choose' && (
-                  <button
-                    type="button"
-                    onClick={() => setMode('handle')}
-                    className="mt-5 inline-flex w-full items-center justify-center rounded-full border border-border bg-card px-6 py-3 text-base font-semibold text-heading transition-colors hover:border-primary/50"
-                  >
-                    Sign up
-                  </button>
-                )}
+                <button
+                  type="button"
+                  aria-expanded={mode === 'handle'}
+                  aria-controls="guardian-details"
+                  onClick={() => {
+                    setMode('handle')
+                    // The form sits below the cards, so bring it into view.
+                    window.setTimeout(
+                      () =>
+                        document
+                          .getElementById('guardian-details')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+                      50,
+                    )
+                  }}
+                  className="btn-sheen mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-sm"
+                >
+                  <span className="relative z-[2]">Sign up and handle it</span>
+                </button>
               </OptionCard>
             </div>
 
@@ -246,7 +256,8 @@ function HandleForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="mx-auto mt-8 max-w-md space-y-5 rounded-2xl border border-border bg-card p-6 text-left"
+      id="guardian-details"
+      className="mx-auto mt-8 max-w-md scroll-mt-24 space-y-5 rounded-2xl border border-border bg-card p-6 text-left"
     >
       <h2 className="text-lg font-bold text-heading">Your details</h2>
       <p className="text-sm leading-relaxed text-muted-foreground">
