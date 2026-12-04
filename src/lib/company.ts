@@ -18,9 +18,9 @@ export const COMPANY = {
   legalName: 'Ubisphere Ltd',
 
   // --- Owner: Remi ---------------------------------------------------
-  croNumber: '[CRO no.]',
-  registeredOffice: '[registered office address, Cork]',
-  whatsappNumber: '[WhatsApp number]',
+  croNumber: '824933',
+  registeredOffice: 'Janvari, Knocknahorgan Wood, Sallybrook, Co. Cork, T45R250',
+  whatsappNumber: '+353 87 489 2446',
   /** Shown on /verify. Leave the [placeholder] until the channel exists, or
    *  remove the line if there will not be one. */
   whatsappChannel: '[channel name]',
