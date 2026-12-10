@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { LandingPage } from '@/pages/LandingPage'
 import { CookieConsent } from '@/components/CookieConsent'
+import { ComingSoonGuard } from '@/components/ComingSoonGuard'
 import { founderNode, organizationNode, useSchema, websiteNode } from '@/lib/schema'
 
 // Everything except the homepage is split into its own chunk, so first-time
@@ -90,6 +91,7 @@ const isLocalhost = () =>
 function App() {
   return (
     <>
+      <ComingSoonGuard />
       <ScrollManager />
       <SiteSchema />
       <Suspense fallback={<div className="min-h-dvh bg-background" />}>
